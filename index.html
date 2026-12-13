@@ -3,333 +3,683 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La brecha que no se ve — juego educativo ODS 4</title>
+<title>Educación en el mundo: el desafío de cerrar la brecha global · ODS 4</title>
+<meta name="description" content="Proyecto académico sobre el ODS 4: las tres brechas de la educación —acceso, aprendizaje y conectividad— con datos globales y del Perú.">
+<meta property="og:title" content="Educación en el mundo: el desafío de cerrar la brecha global">
+<meta property="og:description" content="250 millones de niños fuera de la escuela, 7 de cada 10 sin comprender un texto simple y 2 de cada 3 sin internet en casa. ODS 4.">
+<meta property="og:type" content="website">
 <style>
   :root{
-    --fondo:#F6F4EF; --tinta:#14110F; --acento:#C5192D; --verde:#1F3A33;
-    --gris:#6B6B6B; --linea:#DCD7CC; --carta:#FFFFFF;
+    --papel:#F7F5F0;
+    --tinta:#14110F;
+    --acento:#C5192D;
+    --verde:#1F3A33;
+    --gris:#6B6B6B;
+    --linea:#DFD9CD;
+    --carta:#FFFFFF;
+    --sombra:0 1px 2px rgba(20,17,15,.04), 0 8px 24px rgba(20,17,15,.05);
+    --radio:14px;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--fondo);color:var(--tinta);
-       font-family:"Segoe UI",Calibri,Arial,sans-serif;line-height:1.55}
-  .marco{max-width:820px;margin:0 auto;padding:28px 22px 60px}
-  header{border-bottom:2px solid var(--tinta);padding-bottom:14px;margin-bottom:26px}
-  .etiqueta{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acento);font-weight:700}
-  h1{font-size:30px;line-height:1.2;margin:8px 0 6px}
-  .bajada{color:var(--gris);font-size:15px;margin:0}
-  .barra{display:flex;gap:6px;margin:22px 0 18px}
-  .barra i{height:5px;flex:1;background:var(--linea);border-radius:3px}
-  .barra i.hecho{background:var(--acento)}
-  .carta{background:var(--carta);border:1px solid var(--linea);border-radius:10px;padding:24px}
-  .pregunta{font-size:19px;font-weight:700;margin:0 0 16px}
-  .dato{font-size:13px;color:var(--gris);margin:0 0 18px}
-  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--linea);
-          background:#fff;color:var(--tinta);text-align:left;padding:14px 16px;width:100%;
-          margin-bottom:10px;transition:border-color .12s,background .12s}
-  button:hover:not(:disabled){border-color:var(--tinta)}
-  button:disabled{cursor:default}
-  button.elegida{border-color:var(--tinta);border-width:2px}
-  button.bien{border-color:var(--verde);background:#EDF3F0}
-  button.mal{border-color:var(--acento);background:#FBEDEE}
-  .retro{border-left:3px solid var(--acento);padding:12px 16px;margin:16px 0 0;
-          background:#FBF7F2;font-size:14.5px;display:none}
-  .retro b{display:block;margin-bottom:4px}
-  .retro.fuente{border-left-color:var(--gris);font-size:13px;color:var(--gris);background:transparent;padding:8px 16px}
-  .acciones{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
-  .acciones button{width:auto;padding:12px 22px;background:var(--tinta);color:#fff;
-                    border:none;font-weight:700}
-  .acciones button.sec{background:#fff;color:var(--tinta);border:1px solid var(--tinta);font-weight:400}
-  .reparto{display:grid;gap:14px;margin:18px 0}
-  .fila label{display:flex;justify-content:space-between;font-size:14.5px;font-weight:600}
-  .fila input{width:100%;margin-top:6px;accent-color:var(--acento)}
-  .resto{font-size:13px;color:var(--gris);text-align:right}
-  .marcador{font-size:13px;color:var(--gris);display:flex;justify-content:space-between}
-  .final{text-align:center;padding:8px 0}
-  .final .puntaje{font-size:52px;font-weight:700;line-height:1;margin:6px 0}
-  .final .puntaje small{font-size:18px;color:var(--gris);font-weight:400}
-  .lista{text-align:left;margin:20px auto 0;max-width:560px}
-  .lista li{margin-bottom:10px;font-size:14.5px}
-  footer{margin-top:34px;font-size:12.5px;color:var(--gris);border-top:1px solid var(--linea);padding-top:14px}
-  footer p{margin:4px 0}
-  .oculto{display:none}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--papel);color:var(--tinta);
+    font-family:"Segoe UI",-apple-system,Calibri,Arial,sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .salto{position:absolute;left:-9999px}
+  .salto:focus{left:16px;top:16px;background:#fff;padding:10px 16px;border-radius:8px;z-index:100}
+
+  header.barra{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,245,240,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--linea);
+  }
+  .barra .wrap{display:flex;align-items:center;gap:18px;height:60px}
+  .marca{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.02em;flex:none}
+  .marca .punto{width:10px;height:10px;border-radius:50%;background:var(--acento)}
+  nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{
+    text-decoration:none;font-size:13.5px;color:var(--gris);padding:8px 10px;border-radius:8px;
+    white-space:nowrap;transition:color .15s,background .15s;
+  }
+  nav a:hover,nav a.activo{color:var(--tinta);background:#EDE9E0}
+
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--linea)}
+  .hero .fondo{position:absolute;inset:0;opacity:.55;pointer-events:none}
+  .hero .wrap{position:relative;padding-top:72px;padding-bottom:64px}
+  .insignia{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .insignia .num{
+    width:64px;height:64px;border-radius:14px;background:var(--acento);color:#fff;
+    display:grid;place-items:center;font-family:Georgia,serif;font-size:30px;font-weight:700;
+    box-shadow:0 6px 18px rgba(197,25,45,.22);flex:none;
+  }
+  .insignia .txt{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--acento)}
+  .insignia .sub{font-size:13px;color:var(--gris);letter-spacing:.02em}
+  h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.01em;max-width:16ch}
+  .lead{font-size:18px;color:#3B3733;max-width:62ch;margin:22px 0 0}
+  .lead b{font-weight:700}
+  .acciones{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+  .boton{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    padding:13px 22px;border-radius:10px;font-weight:700;font-size:14.5px;
+    background:var(--tinta);color:#fff;border:1px solid var(--tinta);
+    transition:transform .12s,background .12s;
+  }
+  .boton:hover{transform:translateY(-1px)}
+  .boton.sec{background:#fff;color:var(--tinta)}
+  .boton.sec:hover{background:#EDE9E0}
+
+  section{padding:64px 0;border-bottom:1px solid var(--linea)}
+  .cabeza{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .numsec{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acento);font-weight:700}
+  h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.01em}
+  .bajada{color:var(--gris);font-size:16px;max-width:70ch;margin:12px 0 0}
+  .prosa{max-width:72ch;margin:18px 0 0;font-size:16px}
+  .prosa + .prosa{margin-top:12px}
+
+  .rejilla{display:grid;gap:16px;margin-top:28px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .carta{
+    background:var(--carta);border:1px solid var(--linea);border-radius:var(--radio);
+    padding:22px;box-shadow:var(--sombra);
+  }
+  .carta .rotulo{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);font-weight:700}
+  .carta h3{font-size:17px;margin:8px 0 6px}
+  .carta p{margin:6px 0 0;font-size:14.5px;color:#3B3733}
+  .carta .fuente{font-size:12px;color:var(--gris);margin-top:12px;display:block}
+
+  .cifra{font-family:Georgia,serif;font-size:clamp(34px,4.6vw,46px);font-weight:700;line-height:1;letter-spacing:-.02em}
+  .cifra.roja{color:var(--acento)}
+  .cifra.verde{color:var(--verde)}
+  .cifra .uni{font-size:.42em;letter-spacing:0;vertical-align:super;margin-left:2px}
+
+  .ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--linea);
+    border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;margin-top:26px}
+  .ficha > div{background:var(--carta);padding:18px 20px}
+  .ficha .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);font-weight:700;margin-bottom:6px}
+  .ficha .v{font-size:15px;font-weight:600}
+  .integrantes{grid-column:1/-1}
+  .integrantes ol{margin:8px 0 0;padding-left:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+  .integrantes li{display:flex;gap:10px;align-items:baseline;font-size:14.5px}
+  .integrantes li span{font-size:12px;color:var(--acento);font-weight:700;font-variant-numeric:tabular-nums}
+
+  .grafico{margin-top:30px}
+  .grafico h3{font-size:16px;margin-bottom:4px}
+  .grafico .nota{font-size:12.5px;color:var(--gris);margin:2px 0 18px}
+  .fila-barra{display:grid;grid-template-columns:120px 1fr 56px;gap:12px;align-items:center;margin-bottom:12px}
+  .fila-barra .nombre{font-size:14px;font-weight:600}
+  .pista{display:flex;height:22px;border-radius:6px;overflow:hidden;background:#EDE9E0}
+  .pista .debajo{background:var(--acento)}
+  .pista .desde{background:var(--verde)}
+  .fila-barra .valor{font-size:13px;color:var(--gris);text-align:right;font-variant-numeric:tabular-nums}
+  .leyenda{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:var(--gris)}
+  .leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+
+  .diez{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:420px;margin:22px 0 10px}
+  .diez b{aspect-ratio:1;border-radius:5px;background:#EDE9E0;display:block}
+  .diez b.no{background:var(--acento)}
+  .diez-leyenda{font-size:13px;color:var(--gris)}
+
+  .dimensiones{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:26px}
+  .dimensiones .carta{padding:20px}
+  .dimensiones .ic{width:30px;height:30px;margin-bottom:10px;stroke:var(--acento);fill:none;stroke-width:1.6}
+  .dimensiones h3{font-size:15.5px;margin:0 0 4px}
+  .dimensiones p{font-size:14px;margin:0;color:#3B3733}
+
+  .acciones-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:26px;padding:0;list-style:none}
+  .acciones-lista li{background:var(--carta);border:1px solid var(--linea);border-radius:12px;padding:18px 20px;display:flex;gap:12px}
+  .acciones-lista .n{font-family:Georgia,serif;font-weight:700;color:var(--acento);font-size:15px;flex:none}
+  .acciones-lista b{display:block;font-size:15px;margin-bottom:3px}
+  .acciones-lista span{font-size:14px;color:#3B3733}
+
+  .comparacion{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+  .comparacion > div{border-radius:var(--radio);padding:24px;border:1px solid var(--linea);background:var(--carta)}
+  .comparacion .meta{border-left:4px solid var(--verde)}
+  .comparacion .real{border-left:4px solid var(--acento)}
+  .comparacion .rotulo{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gris)}
+  .comparacion p{margin:10px 0 0;font-size:15px}
+
+  .recursos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px}
+  .recurso{background:var(--carta);border:1px solid var(--linea);border-radius:var(--radio);padding:24px;box-shadow:var(--sombra)}
+  .recurso h3{font-size:17px;margin:6px 0 6px}
+  .recurso p{font-size:14px;color:#3B3733;margin:0 0 16px}
+  .recurso .enlace{font-weight:700;font-size:14px;text-decoration:none;border-bottom:2px solid var(--acento);padding-bottom:2px}
+
+  .refs{margin-top:26px;padding:0;list-style:none}
+  .refs li{border-top:1px solid var(--linea);padding:16px 0;font-size:14.5px}
+  .refs li:first-child{border-top:none}
+  .refs a{color:var(--verde);word-break:break-word}
+
+  footer{padding:48px 0;font-size:13.5px;color:var(--gris)}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer b{color:var(--tinta)}
+
+  .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+  .js .reveal.visto{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .js .reveal{opacity:1;transform:none;transition:none}
+  }
+
+  @media (max-width:720px){
+    .comparacion{grid-template-columns:1fr}
+    .fila-barra{grid-template-columns:96px 1fr 48px}
+    h1{max-width:none}
+    .hero .wrap{padding-top:52px;padding-bottom:48px}
+    section{padding:48px 0}
+    .marca{display:none}
+  }
+  @media print{
+    header.barra,.acciones,.boton{display:none}
+    body{background:#fff}
+    section{break-inside:avoid}
+  }
 </style>
 </head>
 <body>
-<div class="marco">
+<a class="salto" href="#problema">Saltar al contenido</a>
 
-  <header>
-    <div class="etiqueta">ODS 4 · Educación de calidad</div>
-    <h1>La brecha que no se ve</h1>
-    <p class="bajada">Un juego de ocho decisiones sobre la crisis mundial de aprendizaje.
-       Al final vas a poder citar tres cifras y explicar por qué el acceso no basta.</p>
-  </header>
-
-  <div class="marcador">
-    <span id="posicion">Pregunta 1 de 8</span>
-    <span id="aciertos">Aciertos: 0</span>
+<header class="barra">
+  <div class="wrap">
+    <div class="marca"><span class="punto"></span> Brecha global · ODS 4</div>
+    <nav aria-label="Secciones del proyecto">
+      <a href="#inicio">Inicio</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#ods">ODS 4</a>
+      <a href="#problema">Problema</a>
+      <a href="#peru">Perú</a>
+      <a href="#concepto">Concepto</a>
+      <a href="#brecha">Brecha</a>
+      <a href="#causas">Causas</a>
+      <a href="#soluciones">Soluciones</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#referencias">Referencias</a>
+    </nav>
   </div>
-  <div class="barra" id="barra">
-    <i class="hecho"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <svg class="fondo" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="trama" width="36" height="36" patternUnits="userSpaceOnUse">
+        <path d="M0 36 L36 0" stroke="#DFD9CD" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="1200" height="520" fill="url(#trama)" opacity=".55"/>
+    <circle cx="1010" cy="120" r="150" fill="#C5192D" opacity=".05"/>
+    <circle cx="1080" cy="380" r="90" fill="#1F3A33" opacity=".05"/>
+    <g fill="none" stroke="#C5192D" stroke-width="2" opacity=".25">
+      <path d="M860 420 h210"/><path d="M860 420 v-90"/><path d="M897 420 v-140"/>
+      <path d="M934 420 v-60"/><path d="M971 420 v-190"/><path d="M1008 420 v-110"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="insignia">
+      <div class="num" aria-hidden="true">4</div>
+      <div>
+        <div class="txt">Educación de calidad</div>
+        <div class="sub">Objetivo de Desarrollo Sostenible 4 · Agenda 2030</div>
+      </div>
+    </div>
+    <h1>Educación en el mundo: el desafío de cerrar la brecha global</h1>
+    <p class="lead">
+      <b>250 millones</b> de niños y jóvenes están fuera de la escuela. Entre los que sí asisten,
+      <b>7 de cada 10</b> no comprenden un texto simple en los países de ingreso bajo y medio.
+      Y <b>2 de cada 3</b> no tienen internet en casa. No es una brecha: son tres, y se refuerzan entre sí.
+    </p>
+    <div class="acciones">
+      <a class="boton" href="#problema">Conoce el proyecto</a>
+      <a class="boton sec" href="#referencias">Ver las fuentes</a>
+    </div>
   </div>
+</section>
 
-  <main class="carta" id="carta"></main>
+<section id="equipo">
+  <div class="wrap">
+    <div class="cabeza"><span class="numsec">Ficha académica</span></div>
+    <h2>Quiénes elaboran esta publicación</h2>
+    <div class="ficha reveal">
+      <div><div class="k">Curso</div><div class="v">Gestión del Aprendizaje y Cultura Digital</div></div>
+      <div><div class="k">Docente</div><div class="v">Nombre del docente</div></div>
+      <div><div class="k">NRC</div><div class="v">NRC</div></div>
+      <div><div class="k">Año académico</div><div class="v">2026 · Bloque B</div></div>
+      <div class="integrantes">
+        <div class="k">Integrantes</div>
+        <ol>
+          <li><span>01</span> Nombre y carrera</li>
+          <li><span>02</span> Nombre y carrera</li>
+          <li><span>03</span> Nombre y carrera</li>
+          <li><span>04</span> Nombre y carrera</li>
+          <li><span>05</span> Nombre y carrera</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    <p><strong>Fuentes citadas en el juego</strong></p>
-    <p>UNESCO (2023). Informe de seguimiento de la educación en el mundo 2023: Tecnología en la educación.</p>
-    <p>Banco Mundial (2022). El estado de la pobreza de aprendizajes: actualización de 2022.</p>
-    <p>UNICEF y UIT (2020). ¿Cuántos niños y jóvenes tienen acceso a internet en casa?</p>
-  </footer>
-</div>
+<section id="ods">
+  <div class="wrap">
+    <div class="cabeza"><span class="numsec">Sección 1</span></div>
+    <h2>¿Qué es el ODS 4?</h2>
+    <p class="prosa">
+      El Objetivo de Desarrollo Sostenible 4 busca <b>garantizar una educación inclusiva, equitativa y de
+      calidad</b>, y promover oportunidades de aprendizaje durante toda la vida para todos
+      (Naciones Unidas, 2015). No es un objetivo de cobertura: la meta que lo mide pone el resultado de
+      aprendizaje dentro del propio objetivo.
+    </p>
+    <div class="rejilla g4 reveal">
+      <article class="carta">
+        <div class="rotulo">Componente</div>
+        <h3>Inclusiva</h3>
+        <p>Que nadie quede fuera por discapacidad, lengua, género, pobreza o lugar donde vive.</p>
+      </article>
+      <article class="carta">
+        <div class="rotulo">Componente</div>
+        <h3>Equitativa</h3>
+        <p>Que el punto de partida no decida el punto de llegada.</p>
+      </article>
+      <article class="carta">
+        <div class="rotulo">Componente</div>
+        <h3>De calidad</h3>
+        <p>Que asistir signifique aprender, y no solo ocupar una carpeta.</p>
+      </article>
+      <article class="carta">
+        <div class="rotulo">Componente</div>
+        <h3>Durante toda la vida</h3>
+        <p>Que la formación no termine con el colegio.</p>
+      </article>
+    </div>
+
+    <div class="carta reveal" style="margin-top:16px;border-left:4px solid var(--verde)">
+      <div class="rotulo">La meta que lo mide</div>
+      <h3 style="font-size:20px;margin-top:6px">Meta 4.1</h3>
+      <p style="font-size:15.5px">
+        Que todas las niñas y todos los niños terminen la enseñanza primaria y secundaria —gratuita,
+        equitativa y de calidad— y que ese paso produzca resultados de aprendizaje pertinentes y
+        efectivos. <span class="fuente">Naciones Unidas, 2015.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="problema">
+  <div class="wrap">
+    <div class="cabeza"><span class="numsec">Sección 2</span></div>
+    <h2>La problemática: no hay una brecha, hay tres</h2>
+    <p class="prosa">
+      La discusión pública suele reducir el problema a un número: cuántos niños están fuera de la
+      escuela. Ese número es real, pero incompleto. Con fuentes oficiales, el ODS 4 tropieza con tres
+      brechas que se superponen: <b>acceso</b>, <b>aprendizaje</b> y <b>conectividad</b>.
+    </p>
+    <div class="rejilla g3 reveal">
+      <article class="carta">
+        <div class="rotulo">Brecha de acceso</div>
+        <div class="cifra roja">250<span class="uni">M</span></div>
+        <p>Niños y jóvenes en edad escolar fuera de la escuela en el mundo: 6 millones más que en 2021.</p>
+        <span class="fuente">UNESCO, 2023</span>
+      </article>
+      <article class="carta">
+        <div class="rotulo">Brecha de aprendizaje</div>
+        <div class="cifra roja">70<span class="uni">%</span></div>
+        <p>De los niños de 10 años en países de ingreso bajo y medio no comprende un texto sencillo.</p>
+        <span class="fuente">Banco Mundial, 2022</span>
+      </article>
+      <article class="carta">
+        <div class="rotulo">Brecha digital</div>
+        <div class="cifra roja">2 de 3</div>
+        <p>Niños en edad escolar no tienen internet en casa: 1.300 millones de niños de 3 a 17 años.</p>
+        <span class="fuente">UNICEF y UIT, 2020</span>
+      </article>
+    </div>
+    <p class="prosa">
+      Las tres se refuerzan. Sin conexión no hay educación a distancia; sin aprendizaje no hay
+      graduación efectiva; y sin escuela no hay punto de partida. Por eso el ODS 4 no se cumple con
+      una sola medida, y por eso conviene mirar los tres indicadores a la vez.
+    </p>
+  </div>
+</section>
+
+<section id="peru">
+  <div class="wrap">
+    <div class="cabeza"><span class="numsec">Sección 3</span></div>
+    <h2>Situación actual del Perú</h2>
+    <p class="prosa">
+      El Perú tiene una mejora sostenida en los puntajes y, al mismo tiempo, una brecha que no se
+      cierra. Los dos hechos son ciertos a la vez, y presentarlos juntos es lo que evita el optimismo
+      y el pesimismo de titulares.
+    </p>
+
+    <div class="rejilla g4 reveal">
+      <article class="carta">
+        <div class="rotulo">PISA 2022 · Lectura</div>
+        <div class="cifra verde">408</div>
+        <p>Siete puntos más que en 2018 (401), aunque la diferencia no es estadísticamente significativa.</p>
+        <span class="fuente">MINEDU, 2024</span>
+      </article>
+      <article class="carta">
+        <div class="rotulo">PISA 2022 · Lectura</div>
+        <div class="cifra roja">50,4<span class="uni">%</span></div>
+        <p>De los estudiantes evaluados no alcanza el nivel 2, el umbral que la OCDE considera el inicio
+           del desarrollo de la competencia.</p>
+        <span class="fuente">MINEDU, 2024</span>
+      </article>
+      <article class="carta">
+        <div class="rotulo">PISA 2022 · Matemática</div>
+        <div class="cifra roja">33,8<span class="uni">%</span></div>
+        <p>Alcanza el nivel 2 o superior: uno de cada tres estudiantes.</p>
+        <span class="fuente">MINEDU, 2024</span>
+      </article>
+      <article class="carta">
+        <div class="rotulo">INEI · IV trimestre 2024</div>
+        <div class="cifra verde">58,4<span class="uni">%</span></div>
+        <p>De los hogares peruanos tiene acceso a internet: 2,4 puntos más que el año anterior.</p>
+        <span class="fuente">INEI, 2024</span>
+      </article>
+    </div>
+
+    <div class="grafico reveal">
+      <h3>PISA 2022: quiénes quedan por debajo del nivel 2</h3>
+      <p class="nota">Porcentaje de estudiantes peruanos de 15 años, por competencia evaluada.</p>
+      <div class="fila-barra">
+        <div class="nombre">Lectura</div>
+        <div class="pista" role="img" aria-label="Lectura: 50,4 por ciento por debajo del nivel 2 y 49,6 por ciento desde el nivel 2">
+          <div class="debajo" style="width:50.4%"></div><div class="desde" style="width:49.6%"></div>
+        </div>
+        <div class="valor">50,4 %</div>
+      </div>
+      <div class="fila-barra">
+        <div class="nombre">Ciencia</div>
+        <div class="pista" role="img" aria-label="Ciencia: 52,6 por ciento por debajo del nivel 2 y 47,4 por ciento desde el nivel 2">
+          <div class="debajo" style="width:52.6%"></div><div class="desde" style="width:47.4%"></div>
+        </div>
+        <div class="valor">52,6 %</div>
+      </div>
+      <div class="fila-barra">
+        <div class="nombre">Matemática</div>
+        <div class="pista" role="img" aria-label="Matemática: 66,2 por ciento por debajo del nivel 2 y 33,8 por ciento desde el nivel 2">
+          <div class="debajo" style="width:66.2%"></div><div class="desde" style="width:33.8%"></div>
+        </div>
+        <div class="valor">66,2 %</div>
+      </div>
+      <div class="leyenda">
+        <span><i style="background:var(--acento)"></i>Por debajo del nivel 2</span>
+        <span><i style="background:var(--verde)"></i>Nivel 2 o superior</span>
+      </div>
+    </div>
+
+    <div class="grafico reveal">
+      <h3>Hogares con y sin internet en el Perú</h3>
+      <p class="nota">Cuarto trimestre de 2024. Cuatro de cada diez hogares siguen sin conexión.</p>
+      <div class="fila-barra">
+        <div class="nombre">Con internet</div>
+        <div class="pista" role="img" aria-label="58,4 por ciento de los hogares con internet">
+          <div class="desde" style="width:58.4%"></div>
+        </div>
+        <div class="valor">58,4 %</div>
+      </div>
+      <div class="fila-barra">
+        <div class="nombre">Sin internet</div>
+        <div class="pista" role="img" aria-label="41,6 por ciento de los hogares sin internet">
+          <div class="debajo" style="width:41.6%"></div>
+        </div>
+        <div class="valor">41,6 %</div>
+      </div>
+      <div class="leyenda"><span>Fuente: INEI, 2024.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="concepto">
+  <div class="wrap">
+    <div class="cabeza"><span class="numsec">Sección 4</span></div>
+    <h2>¿Qué es la pobreza de aprendizajes?</h2>
+    <p class="prosa">
+      Es la proporción de niños de 10 años que <b>no pueden leer y comprender un texto sencillo</b>. La
+      definición es del Banco Mundial y no mide asistencia: mide resultado. Un niño en pobreza de
+      aprendizajes puede estar matriculado, tener uniforme y asistir todos los días, y aun así no
+      entender lo que lee.
+    </p>
+    <div class="rejilla g3 reveal">
+      <article class="carta">
+        <div class="rotulo">Qué mide</div>
+        <h3>Resultado, no asistencia</h3>
+        <p>El indicador se construye sobre comprensión lectora a los 10 años, no sobre matrícula.</p>
+      </article>
+      <article class="carta">
+        <div class="rotulo">Qué combina</div>
+        <h3>Dos fallas en un solo número</h3>
+        <p>Los niños que no están en la escuela y los que están pero no aprenden.</p>
+      </article>
+      <article class="carta">
+        <div class="rotulo">Cómo se cita</div>
+        <h3>Su alcance exacto</h3>
+        <p>El 70 % corresponde a países de ingreso bajo y medio, no a un promedio mundial. Es la
+           precisión que más se pierde al repetir la cifra.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="brecha">
+  <div class="wrap">
+    <div class="cabeza"><span class="numsec">Sección 5</span></div>
+    <h2>La brecha que hay que cerrar de aquí a 2030</h2>
+    <p class="prosa">
+      La meta 4.1 tiene una fecha y una condición: 2030, y que todos terminen la educación primaria y
+      secundaria con resultados de aprendizaje efectivos.
+    </p>
+    <div class="comparacion reveal">
+      <div class="meta">
+        <div class="rotulo">Lo que pide la meta</div>
+        <p style="font-size:16px">Que todos los niños terminen primaria y secundaria <b>y aprendan</b>:
+           el resultado de aprendizaje es parte del objetivo, no un efecto esperado.</p>
+      </div>
+      <div class="real">
+        <div class="rotulo">Lo que muestran los datos</div>
+        <p style="font-size:16px">250 millones fuera del sistema; entre los que están dentro, cerca de
+           <b>7 de cada 10</b> no comprenden un texto simple en países de ingreso bajo y medio.</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="diez" role="img" aria-label="Siete de cada diez niños de diez años no comprenden un texto simple">
+        <b class="no"></b><b class="no"></b><b class="no"></b><b class="no"></b><b class="no"></b>
+        <b class="no"></b><b class="no"></b><b></b><b></b><b></b>
+      </div>
+      <p class="diez-leyenda">De cada 10 niños de 10 años en países de ingreso bajo y medio, 7 no
+        comprenden un texto simple (Banco Mundial, 2022).</p>
+    </div>
+    <p class="prosa">
+      Ningún indicador aislado sirve como meta. Un país puede mostrar matrícula alta y aprendizaje
+      bajo; otro, conectividad alta y resultados mediocres si los docentes no están formados. El ODS 4
+      obliga a mirar los tres a la vez.
+    </p>
+  </div>
+</section>
+
+<section id="causas">
+  <div class="wrap">
+    <div class="cabeza"><span class="numsec">Sección 6</span></div>
+    <h2>Causas del problema: árbol de problemas</h2>
+    <p class="bajada">Cinco dimensiones explican por qué la brecha persiste aunque haya políticas educativas.</p>
+    <div class="dimensiones reveal">
+      <article class="carta">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        <h3>Social</h3>
+        <p>Pobreza y trabajo infantil compiten con la escuela: en los hogares con menos ingresos, el niño es ingreso o cuidador antes que estudiante.</p>
+      </article>
+      <article class="carta">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <h3>Económica</h3>
+        <p>Gasto público por estudiante insuficiente y desigual entre zona urbana y rural; el costo de oportunidad de estudiar crece con la pobreza.</p>
+      </article>
+      <article class="carta">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+        <h3>Institucional</h3>
+        <p>Docentes sin formación continua, escuelas sin infraestructura básica y sistemas que miden matrícula pero no aprendizaje.</p>
+      </article>
+      <article class="carta">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <h3>Cultural</h3>
+        <p>Enseñanza en una lengua distinta a la materna, bajas expectativas sobre lo que el niño puede lograr y distancia entre escuela y comunidad.</p>
+      </article>
+      <article class="carta">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14 0"/><path d="M8.5 16.1a6 6 0 0 1 7 0"/><path d="M12 20h.01"/></svg>
+        <h3>Tecnológica</h3>
+        <p>Falta de dispositivos y de conexión en el hogar. En el Perú, el 41,6 % de los hogares sigue sin internet (INEI, 2024).</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="soluciones">
+  <div class="wrap">
+    <div class="cabeza"><span class="numsec">Sección 7</span></div>
+    <h2>Soluciones y acciones</h2>
+    <p class="bajada">Cada brecha tiene su palanca. Estas son las que atacan la causa y no solo el síntoma.</p>
+    <ol class="acciones-lista reveal">
+      <li><span class="n">01</span><div><b>Cerrar la brecha de acceso</b><span>Alimentación y transporte escolar: las dos medidas que más retienen estudiantes en zonas de pobreza.</span></div></li>
+      <li><span class="n">02</span><div><b>Cerrar la brecha de aprendizaje</b><span>Formación docente continua, materiales en lengua materna y evaluación de comprensión lectora desde los primeros grados.</span></div></li>
+      <li><span class="n">03</span><div><b>Cerrar la brecha digital</b><span>Conexión en la escuela y en el hogar, dispositivos compartidos y contenido que funcione sin internet.</span></div></li>
+      <li><span class="n">04</span><div><b>Medir lo que importa</b><span>Reportar resultados de aprendizaje junto con la matrícula, para que la política pública vea la brecha real.</span></div></li>
+      <li><span class="n">05</span><div><b>Sostener lo que funciona</b><span>Tutorías a estudiantes con retraso y bibliotecas comunitarias, con metas medibles.</span></div></li>
+      <li><span class="n">06</span><div><b>Sensibilizar con datos</b><span>Difundir el ODS 4 con cifras verificables: una sociedad que no conoce la brecha no la financia.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="beneficios">
+  <div class="wrap">
+    <div class="cabeza"><span class="numsec">Sección 8</span></div>
+    <h2>Beneficios de cerrar la brecha</h2>
+    <div class="rejilla g3 reveal">
+      <article class="carta">
+        <div class="rotulo">Sociales</div>
+        <h3>Menos desigualdad de origen</h3>
+        <p>Mayor participación ciudadana y menor transmisión intergeneracional de la pobreza.</p>
+      </article>
+      <article class="carta">
+        <div class="rotulo">Económicos</div>
+        <h3>Productividad futura</h3>
+        <p>Una población que comprende lo que lee tiene mayor empleabilidad e ingresos; el Banco Mundial vincula la pobreza de aprendizajes con pérdida de productividad.</p>
+      </article>
+      <article class="carta">
+        <div class="rotulo">Educativos</div>
+        <h3>Aprender toda la vida</h3>
+        <p>Quien llega a secundaria con comprensión lectora puede seguir aprendiendo, que es el cuarto componente del ODS 4.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="recursos">
+  <div class="wrap">
+    <div class="cabeza"><span class="numsec">Sección 9</span></div>
+    <h2>Recursos del proyecto</h2>
+    <p class="bajada">La infografía, el video expositorio y la fuente oficial del objetivo.</p>
+    <div class="recursos reveal">
+      <article class="recurso">
+        <div class="rotulo">Contenido académico digital</div>
+        <h3>Infografía: las tres brechas</h3>
+        <p>Recorre la brecha de acceso, la de aprendizaje y la digital, con sus cifras y su fuente en cada bloque.</p>
+        <a class="enlace" href="#problema">Ver la infografía</a>
+      </article>
+      <article class="recurso">
+        <div class="rotulo">Recurso educativo multimedia</div>
+        <h3>Video expositorio</h3>
+        <p>El equipo explica la propuesta, su vínculo con el ODS 4 y el uso de herramientas de inteligencia artificial en la elaboración.</p>
+        <a class="enlace" href="#recursos">Ver el video</a>
+      </article>
+      <article class="recurso">
+        <div class="rotulo">Fuente oficial</div>
+        <h3>ODS 4 en Naciones Unidas</h3>
+        <p>Texto oficial del objetivo, sus metas e indicadores, en la web de la ONU.</p>
+        <a class="enlace" href="https://www.un.org/sustainabledevelopment/es/education/" target="_blank" rel="noopener">Ir a la fuente</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="conclusiones">
+  <div class="wrap">
+    <div class="cabeza"><span class="numsec">Sección 10</span></div>
+    <h2>Conclusiones</h2>
+    <p class="prosa">
+      El ODS 4 no se mide por cuántos niños se matriculan, sino por cuántos aprenden. El mundo tiene
+      250 millones de niños fuera de la escuela y, entre los que están dentro, siete de cada diez no
+      comprenden un texto simple en los países de ingreso bajo y medio. La brecha digital agrava las
+      dos anteriores: dos de cada tres niños en edad escolar no tienen internet en casa.
+    </p>
+    <p class="prosa">
+      En el Perú, la mejora de los puntajes de PISA convive con una realidad incómoda: la mitad de los
+      evaluados en Lectura no alcanza el nivel 2 y cuatro de cada diez hogares no tienen internet.
+      Cerrar esa brecha exige actuar sobre el acceso, el aprendizaje y la conectividad al mismo tiempo,
+      y exige medir resultados, no solo asistencia.
+    </p>
+  </div>
+</section>
+
+<section id="referencias" style="border-bottom:none">
+  <div class="wrap">
+    <div class="cabeza"><span class="numsec">Sección 11</span></div>
+    <h2>Referencias bibliográficas</h2>
+    <ul class="refs">
+      <li>Banco Mundial. (2022). <em>El estado de la pobreza de aprendizajes: actualización de 2022</em>.
+        <a href="https://www.worldbank.org/en/topic/education/publication/state-of-global-learning-poverty" target="_blank" rel="noopener">worldbank.org</a></li>
+      <li>Instituto Nacional de Estadística e Informática. (2024). <em>El 58,4 % de los hogares del país tiene acceso a Internet</em>.
+        <a href="https://www.gob.pe/institucion/inei/noticias/1133448-el-58-4-de-los-hogares-del-pais-tiene-acceso-a-internet" target="_blank" rel="noopener">gob.pe/inei</a></li>
+      <li>Ministerio de Educación del Perú. (2024). <em>PISA 2022: el Perú mantiene sus resultados en las competencias de Lectura y Ciencia</em>. Oficina de Medición de la Calidad de los Aprendizajes.
+        <a href="http://umc.minedu.gob.pe/pisa-2022-el-peru-mantiene-sus-resultados-en-las-competencias-de-lectura-y-ciencia" target="_blank" rel="noopener">umc.minedu.gob.pe</a></li>
+      <li>Naciones Unidas. (2015). <em>Transformar nuestro mundo: la Agenda 2030 para el Desarrollo Sostenible</em> (A/RES/70/1).
+        <a href="https://www.un.org/sustainabledevelopment/es/education/" target="_blank" rel="noopener">un.org</a></li>
+      <li>Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura. (2023). <em>Informe de seguimiento de la educación en el mundo 2023: Tecnología en la educación</em>. UNESCO.</li>
+      <li>Fondo de las Naciones Unidas para la Infancia y Unión Internacional de Telecomunicaciones. (2020). <em>¿Cuántos niños y jóvenes tienen acceso a internet en casa?</em>
+        <a href="https://www.unicef.org/media/88381/file/how-many-children-and-young-people-have-internet-access-at-home-2020.pdf" target="_blank" rel="noopener">unicef.org</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Educación en el mundo: el desafío de cerrar la brecha global</b><br>
+      Proyecto universitario · ODS 4 Educación de calidad · 2026</div>
+    <div>Gestión del Aprendizaje y Cultura Digital</div>
+  </div>
+</footer>
 
 <script>
-const preguntas = [
-  {
-    texto: "¿Cuántos niños y jóvenes en edad escolar están fuera de la escuela en el mundo?",
-    opciones: ["25 millones", "250 millones", "1.300 millones", "70 millones"],
-    correcta: 1,
-    retro: "250 millones, y la cifra subió: son 6 millones más que en 2021. La matrícula dejó de crecer y la pandemia borró el avance de una década.",
-    fuente: "UNESCO, 2023."
-  },
-  {
-    texto: "La “pobreza de aprendizajes” mide algo distinto a la asistencia. ¿Qué mide?",
-    opciones: [
-      "El porcentaje de niños que no tiene útiles escolares",
-      "El porcentaje de niños de 10 años que no comprende un texto sencillo",
-      "El porcentaje de escuelas sin electricidad",
-      "El gasto público en educación"
-    ],
-    correcta: 1,
-    retro: "Mide comprensión lectora a los 10 años. Un niño puede estar matriculado todos los días y no aprender: por eso la asistencia no alcanza como indicador.",
-    fuente: "Banco Mundial, 2022."
-  },
-  {
-    texto: "En países de ingreso bajo y medio, ¿qué porcentaje de niños de 10 años no comprende un texto sencillo?",
-    opciones: ["El 30 %", "El 50 %", "El 70 %", "El 90 %"],
-    correcta: 2,
-    retro: "El 70 %, y no es un dato de países “vulnerables” en general: es de países de ingreso bajo y medio, que es una categoría distinta y verificable.",
-    fuente: "Banco Mundial, 2022."
-  },
-  {
-    texto: "Si un niño está matriculado, ¿se puede dar por hecho que está aprendiendo?",
-    opciones: ["Sí, la matrícula garantiza el aprendizaje", "No, son dos cosas distintas"],
-    correcta: 1,
-    retro: "No. Con el 70 % sin comprensión lectora, la mayor parte de los niños que sí asisten no alcanza el nivel mínimo. La brecha ya no está solo en la puerta de la escuela.",
-    fuente: "Banco Mundial, 2022."
-  },
-  {
-    texto: "¿Cuántos niños en edad escolar no tienen acceso a internet en su casa?",
-    opciones: ["1 de cada 10", "1 de cada 3", "2 de cada 3", "Casi ninguno"],
-    correcta: 2,
-    retro: "Dos de cada tres: 1.300 millones de niños de 3 a 17 años. Sin conexión en casa, cualquier solución de educación a distancia deja afuera a la mayoría.",
-    fuente: "UNICEF y UIT, 2020."
-  },
-  {
-    texto: "En América Latina y el Caribe, ¿qué porcentaje de niños de 3 a 17 años no tiene internet en casa?",
-    opciones: ["El 12 %", "El 29 %", "El 49 %", "El 88 %"],
-    correcta: 2,
-    retro: "El 49 %, unos 74 millones de niños. Es la mitad de la región: la brecha digital no es solo un problema de países pobres, también es interna.",
-    fuente: "UNICEF y UIT, 2020."
-  },
-  {
-    texto: "¿Qué mide la meta 4.1 del ODS 4, más allá de que todos estén matriculados?",
-    opciones: [
-      "Que todos terminen primaria y secundaria con resultados de aprendizaje pertinentes y efectivos",
-      "Que todos tengan un celular con internet",
-      "Que se construyan más escuelas",
-      "Que se reduzca el número de docentes por aula"
-    ],
-    correcta: 0,
-    retro: "La meta pone el resultado de aprendizaje dentro del objetivo, no solo la cobertura. Es la diferencia entre abrir la puerta y asegurar que salgan sabiendo leer.",
-    fuente: "ONU, Agenda 2030, meta 4.1."
-  },
-  {
-    tipo: "reparto",
-    texto: "Te toca decidir. Tienes 100 de presupuesto para cerrar la brecha en un distrito. ¿Cómo lo repartes?",
-    filas: [
-      {id: "conectividad", nombre: "Conectividad y equipos"},
-      {id: "docentes", nombre: "Formación de docentes"},
-      {id: "materiales", nombre: "Materiales y bibliotecas"}
-    ],
-    retro: "No hay una sola palanca. La conectividad sin docentes formados deja el equipo apagado; los materiales sin conexión no llegan a quien está aislado; los docentes sin materiales no tienen con qué enseñar. Las tres cifras del juego apuntan a tres brechas distintas y ninguna se cierra sola.",
-    fuente: "El reparto es una simulación didáctica; las brechas, con fuente, son las tres cifras anteriores."
+  document.documentElement.classList.add("js");
+
+  const bloques = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const obs = new IntersectionObserver((entradas) => {
+      entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visto"); obs.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    bloques.forEach(b => obs.observe(b));
+  } else {
+    bloques.forEach(b => b.classList.add("visto"));
   }
-];
 
-const carta = document.getElementById("carta");
-const barra = document.getElementById("barra").children;
-const posicion = document.getElementById("posicion");
-const marcador = document.getElementById("aciertos");
-let indice = 0, aciertos = 0, respondida = false;
-
-function pintarBarra(){
-  for (let i = 0; i < barra.length; i++)
-    barra[i].className = i <= indice ? "hecho" : "";
-  posicion.textContent = indice < preguntas.length
-    ? `Pregunta ${indice + 1} de ${preguntas.length}`
-    : "Resultado";
-}
-
-function pintarPregunta(){
-  if (indice >= preguntas.length) { pintarFinal(); return; }
-  const p = preguntas[indice];
-  respondida = false;
-  pintarBarra();
-  carta.innerHTML = "";
-
-  if (p.tipo === "reparto") return pintarReparto(p);
-
-  const h = document.createElement("p");
-  h.className = "pregunta";
-  h.textContent = p.texto;
-  carta.appendChild(h);
-
-  const cont = document.createElement("div");
-  p.opciones.forEach((texto, i) => {
-    const b = document.createElement("button");
-    b.textContent = texto;
-    b.addEventListener("click", () => responder(i, p, cont));
-    cont.appendChild(b);
-  });
-  carta.appendChild(cont);
-  carta.appendChild(retro(p));
-}
-
-function retro(p){
-  const caja = document.createElement("div");
-  caja.className = "retro";
-  const titulo = document.createElement("b");
-  caja.appendChild(titulo);
-  const cuerpo = document.createElement("span");
-  cuerpo.textContent = p.retro;
-  caja.appendChild(cuerpo);
-  const fuente = document.createElement("div");
-  fuente.className = "retro fuente";
-  fuente.textContent = "Fuente: " + p.fuente;
-  caja.appendChild(fuente);
-  return caja;
-}
-
-function responder(elegida, p, cont){
-  if (respondida) return;
-  respondida = true;
-  const botones = [...cont.querySelectorAll("button")];
-  botones.forEach((b, i) => {
-    b.disabled = true;
-    if (i === p.correcta) b.classList.add("bien");
-    if (i === elegida && elegida !== p.correcta) b.classList.add("mal");
-    if (i === elegida) b.classList.add("elegida");
-  });
-  const bien = elegida === p.correcta;
-  if (bien) aciertos++;
-  marcador.textContent = "Aciertos: " + aciertos;
-
-  const caja = carta.querySelector(".retro");
-  caja.style.display = "block";
-  caja.querySelector("b").textContent = bien ? "Correcto." : "No era esa.";
-
-  const acciones = document.createElement("div");
-  acciones.className = "acciones";
-  const siguiente = document.createElement("button");
-  siguiente.textContent = indice === preguntas.length - 1 ? "Ver resultado" : "Siguiente";
-  siguiente.addEventListener("click", () => { indice++; pintarPregunta(); });
-  acciones.appendChild(siguiente);
-  carta.appendChild(acciones);
-}
-
-function pintarReparto(p){
-  const h = document.createElement("p");
-  h.className = "pregunta";
-  h.textContent = p.texto;
-  carta.appendChild(h);
-
-  const cont = document.createElement("div");
-  cont.className = "reparto";
-  const valores = {};
-  const resto = document.createElement("div");
-  resto.className = "resto";
-
-  p.filas.forEach(f => {
-    valores[f.id] = 0;
-    const fila = document.createElement("div");
-    fila.className = "fila";
-    const et = document.createElement("label");
-    et.innerHTML = `<span>${f.nombre}</span><span data-valor="${f.id}">0</span>`;
-    const rango = document.createElement("input");
-    rango.type = "range"; rango.min = 0; rango.max = 100; rango.step = 5;
-    rango.setAttribute("aria-label", f.nombre);
-    rango.addEventListener("input", () => {
-      const sumaOtros = Object.entries(valores)
-        .filter(([k]) => k !== f.id)
-        .reduce((s, [, v]) => s + v, 0);
-      let v = Number(rango.value);
-      if (sumaOtros + v > 100) v = 100 - sumaOtros;
-      rango.value = v;
-      valores[f.id] = v;
-      et.querySelector(`[data-valor="${f.id}"]`).textContent = v;
-      resto.textContent = "Te queda por repartir: " + (100 - suma() );
-      boton.disabled = suma() !== 100;
-    });
-    fila.appendChild(et);
-    fila.appendChild(rango);
-    cont.appendChild(fila);
-  });
-
-  const suma = () => Object.values(valores).reduce((a, b) => a + b, 0);
-  resto.textContent = "Te queda por repartir: 100";
-  carta.appendChild(cont);
-  carta.appendChild(resto);
-
-  const caja = retro(p);
-  carta.appendChild(caja);
-
-  const acciones = document.createElement("div");
-  acciones.className = "acciones";
-  const boton = document.createElement("button");
-  boton.textContent = "Cerrar el reparto y ver el resultado";
-  boton.disabled = true;
-  boton.addEventListener("click", () => {
-    caja.style.display = "block";
-    boton.disabled = true;
-    const ver = document.createElement("button");
-    ver.textContent = "Ver resultado";
-    ver.addEventListener("click", () => { indice++; pintarPregunta(); });
-    acciones.appendChild(ver);
-  });
-  acciones.appendChild(boton);
-  carta.appendChild(acciones);
-}
-
-function pintarFinal(){
-  pintarBarra();
-  // El reparto no se acierta ni se falla: se suma solo sobre las preguntas con respuesta correcta.
-  const total = preguntas.filter(p => p.tipo !== "reparto").length;
-  const tercios = Math.round(aciertos / total * 10);
-  let mensaje;
-  if (aciertos >= total - 1) mensaje = "Puedes defender las tres cifras y explicar por qué el acceso no alcanza.";
-  else if (aciertos >= Math.ceil(total / 2)) mensaje = "Tienes la idea central. Repasa las cifras antes de exponer: son las que se citan.";
-  else mensaje = "Vuelve a jugar con las fuentes a la vista. El juego está para eso, no para acertar de memoria.";
-
-  carta.innerHTML = `
-    <div class="final">
-      <div class="etiqueta">Resultado</div>
-      <div class="puntaje">${aciertos}<small> / ${total}</small></div>
-      <p class="pregunta" style="margin-top:10px">${mensaje}</p>
-      <ul class="lista">
-        <li><strong>250 millones</strong> de niños y jóvenes fuera de la escuela (UNESCO, 2023).</li>
-        <li><strong>70 %</strong> de los niños de 10 años en países de ingreso bajo y medio no comprende un texto sencillo (Banco Mundial, 2022).</li>
-        <li><strong>2 de cada 3</strong> niños en edad escolar no tienen internet en casa (UNICEF y UIT, 2020).</li>
-      </ul>
-      <div class="acciones" style="justify-content:center">
-        <button class="sec" id="otra">Volver a jugar</button>
-      </div>
-    </div>`;
-  document.getElementById("otra").addEventListener("click", () => {
-    indice = 0; aciertos = 0; marcador.textContent = "Aciertos: 0"; pintarPregunta();
-  });
-}
-
-pintarPregunta();
+  const enlaces = [...document.querySelectorAll("nav a")];
+  const secciones = enlaces.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const marcar = () => {
+    const y = window.scrollY + 90;
+    let actual = secciones[0];
+    secciones.forEach(s => { if (s.offsetTop <= y) actual = s; });
+    enlaces.forEach(a => a.classList.toggle("activo", a.getAttribute("href") === "#" + actual.id));
+  };
+  document.addEventListener("scroll", marcar, { passive: true });
+  marcar();
 </script>
 </body>
 </html>
