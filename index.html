@@ -107,9 +107,13 @@
   .ficha .retrato{padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;max-height:154px}
   .ficha .retrato svg{display:block;width:100%;height:100%}
   .integrantes{grid-column:1/-1}
-  .integrantes ol{margin:8px 0 0;padding-left:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
-  .integrantes li{display:flex;gap:10px;align-items:baseline;font-size:14.5px}
-  .integrantes li span{font-size:12px;color:var(--acento);font-weight:700;font-variant-numeric:tabular-nums}
+  .integrantes ol{margin:10px 0 0;padding-left:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+  .integrantes li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;background:#FBFAF7}
+  .integrantes .ini{flex:none;width:34px;height:34px;border-radius:50%;background:var(--verde);color:#fff;
+    display:grid;place-items:center;font-weight:700;font-size:12.5px;letter-spacing:.03em}
+  .integrantes b{display:block;font-size:14.5px;font-weight:700;line-height:1.3}
+  .integrantes small{display:block;font-size:12.5px;color:var(--gris);line-height:1.4}
+  .integrantes .falta{color:#9A6B00;border-bottom:1px dotted currentColor}
 
   .grafico{margin-top:30px}
   .grafico h3{font-size:16px;margin-bottom:4px}
@@ -204,6 +208,7 @@
     <nav aria-label="Secciones del proyecto">
       <a href="#inicio">Inicio</a>
       <a href="#equipo">Equipo</a>
+      <a href="#colaborativo">Colaborativo</a>
       <a href="#proposito">Propósito</a>
       <a href="#ods">ODS 4</a>
       <a href="#problema">Problema</a>
@@ -341,12 +346,95 @@
       <div class="integrantes">
         <div class="k">Integrantes</div>
         <ol>
-          <li><span>01</span> Keny Andre Evangelista Beldy</li>
-          <li><span>02</span> Liliana Rocio Huaynates Hilario</li>
-          <li><span>03</span> Edith Alondra Neira Luque</li>
-          <li><span>04</span> Cindy Giovanna Quispe Huarca</li>
-          <li><span>05</span> Edison Devis Ramos Alarcón</li>
+          <li>
+            <span class="ini" aria-hidden="true">KE</span>
+            <div><b>Keny Andre Evangelista Beldy</b>
+              <small>Contenido y verificación de fuentes</small>
+              <small>Carrera por confirmar</small></div>
+          </li>
+          <li>
+            <span class="ini" aria-hidden="true">LH</span>
+            <div><b>Liliana Rocio Huayñates Hilario</b>
+              <small>Contenido y revisión</small>
+              <small>Carrera por confirmar</small></div>
+          </li>
+          <li>
+            <span class="ini" aria-hidden="true">EN</span>
+            <div><b>Edith Alondra Neira Luque</b>
+              <small>Contenido y revisión</small>
+              <small>Carrera por confirmar</small></div>
+          </li>
+          <li>
+            <span class="ini" aria-hidden="true">CQ</span>
+            <div><b>Cindy Giovanna Quispe Huarca</b>
+              <small>Contenido y revisión</small>
+              <small>Carrera por confirmar</small></div>
+          </li>
+          <li>
+            <span class="ini" aria-hidden="true">ER</span>
+            <div><b>Edison Deyvis Ramos Alarcón</b>
+              <small>Página y publicación en Google Sites</small>
+              <small>Carrera por confirmar</small></div>
+          </li>
         </ol>
+      </div>
+    </div>
+    <p class="bajada" style="margin-top:14px;font-size:13px">
+      Grupo 3 · Universidad Continental · Curso 24UC-00540, sección VV2.
+    </p>
+  </div>
+</section>
+
+<section id="colaborativo">
+  <div class="wrap">
+    <div class="cabeza"><span class="numsec">Trabajo colaborativo</span></div>
+    <h2>Cómo se organizó el equipo</h2>
+    <div class="rejilla g2 reveal">
+      <article class="carta">
+        <div class="rotulo">Dificultades</div>
+        <p>
+          La primera dificultad fue de alcance: la consigna pide dos productos distintos —contenido
+          académico digital y recurso educativo multimedia— y al inicio el equipo trabajaba como si
+          fuera uno solo. La segunda fue de coordinación: las piezas se hacían en paralelo y las
+          cifras se citaban con alcances distintos, hasta que se acordó una regla de datos, con
+          fuente y año, para todas las piezas. La tercera fue técnica: publicar el sitio y verificar
+          que los enlaces y los gráficos abrieran en cualquier equipo, no solo en el de quien los
+          creó.
+        </p>
+      </article>
+      <article class="carta">
+        <div class="rotulo">Aprendizajes</div>
+        <p>
+          El equipo aprendió a distinguir entre dato y titular: una cifra sin año ni alcance se
+          repite mal aunque sea correcta. También aprendió que el recurso interactivo exige diseño
+          pedagógico, no solo información: cada respuesta tiene que explicar el método, no premiar
+          la memoria. Y quedó claro que la inteligencia artificial acelera la producción, pero la
+          verificación de fuentes, la decisión de qué se publica y la responsabilidad del contenido
+          siguen siendo humanas.
+        </p>
+      </article>
+    </div>
+    <div class="carta reveal" style="margin-top:16px">
+      <div class="rotulo">Evidencias del trabajo colaborativo</div>
+      <h3 style="font-size:16px;margin:6px 0 8px">Reunión en Google Calendar, encuentro en Meet, carpeta en Drive y coordinación por chat</h3>
+      <!-- PENDIENTE: reemplazar cada bloque por la captura real cuando el equipo la suba a assets/colaborativo/ -->
+      <div class="rejilla g4" style="margin-top:12px">
+        <div class="carta" style="box-shadow:none;background:#FBFAF7;text-align:center;padding:18px">
+          <div class="rotulo">Calendar</div>
+          <p style="font-size:13px;margin:6px 0 0">Captura pendiente</p>
+        </div>
+        <div class="carta" style="box-shadow:none;background:#FBFAF7;text-align:center;padding:18px">
+          <div class="rotulo">Meet</div>
+          <p style="font-size:13px;margin:6px 0 0">Captura pendiente</p>
+        </div>
+        <div class="carta" style="box-shadow:none;background:#FBFAF7;text-align:center;padding:18px">
+          <div class="rotulo">Drive</div>
+          <p style="font-size:13px;margin:6px 0 0">Captura pendiente</p>
+        </div>
+        <div class="carta" style="box-shadow:none;background:#FBFAF7;text-align:center;padding:18px">
+          <div class="rotulo">Chat</div>
+          <p style="font-size:13px;margin:6px 0 0">Captura pendiente</p>
+        </div>
       </div>
     </div>
   </div>
@@ -690,6 +778,13 @@
         <p>Recorre la brecha de acceso, la de aprendizaje y la digital, con sus cifras y su fuente en cada bloque.</p>
         <a class="enlace" href="assets/infografia-ods4.pdf" target="_blank" rel="noopener">Abrir la infografía (PDF)</a>
         <a class="enlace secundario" href="#problema">Ver el resumen en esta página</a>
+      </article>
+      <article class="recurso">
+        <div class="rotulo">Recurso educativo multimedia</div>
+        <h3>Jugar: ¿qué brecha es?</h3>
+        <p>Ocho casos sobre la brecha educativa. Cada respuesta explica el método y cita la fuente;
+           el recorrido cierra con las tres cifras y un ejercicio de reparto de presupuesto.</p>
+        <a class="enlace" href="juego.html">Abrir el juego</a>
       </article>
       <article class="recurso">
         <div class="rotulo">Recurso educativo multimedia</div>
