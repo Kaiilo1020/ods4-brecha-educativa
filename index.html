@@ -112,14 +112,24 @@
   .grafico{margin-top:30px}
   .grafico h3{font-size:16px;margin-bottom:4px}
   .grafico .nota{font-size:12.5px;color:var(--gris);margin:2px 0 18px}
-  .fila-barra{display:grid;grid-template-columns:120px 1fr 56px;gap:12px;align-items:center;margin-bottom:12px}
-  .fila-barra .nombre{font-size:14px;font-weight:600}
-  .pista{display:flex;height:22px;border-radius:6px;overflow:hidden;background:#EDE9E0}
-  .pista .debajo{background:var(--acento)}
-  .pista .desde{background:var(--verde)}
-  .fila-barra .valor{font-size:13px;color:var(--gris);text-align:right;font-variant-numeric:tabular-nums}
-  .leyenda{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:var(--gris)}
-  .leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+
+  /* Figuras: tarjeta con el SVG dentro. El SVG lo dibuja el script del final
+     midiendo el ancho real, asi que las etiquetas conservan su tamano en movil. */
+  .figura{position:relative;background:var(--carta);border:1px solid var(--linea);
+          border-radius:var(--radio);padding:16px 16px 10px;box-shadow:var(--sombra)}
+  .figura svg{display:block;width:100%;height:auto}
+  .leyenda{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--gris)}
+  .leyenda span{display:inline-flex;align-items:center}
+  .leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;flex:none}
+  .leyenda b{font-weight:600;color:var(--tinta);font-variant-numeric:tabular-nums;margin-left:5px}
+  .fuente-grafico{font-size:11.5px;color:var(--gris);margin:10px 0 2px}
+
+  .gl-tip{position:absolute;left:0;top:0;pointer-events:none;z-index:5;
+          background:var(--tinta);color:#fff;font-size:12px;line-height:1.4;
+          padding:6px 9px;border-radius:6px;white-space:nowrap;
+          transform:translate(-50%,-115%);opacity:0;transition:opacity .12s ease}
+  .gl-tip[data-on="1"]{opacity:1}
+  .gl-tip b{font-variant-numeric:tabular-nums;font-weight:700}
 
   .diez{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:420px;margin:22px 0 10px}
   .diez b{aspect-ratio:1;border-radius:5px;background:#EDE9E0;display:block}
@@ -169,7 +179,7 @@
 
   @media (max-width:720px){
     .comparacion{grid-template-columns:1fr}
-    .fila-barra{grid-template-columns:96px 1fr 48px}
+    .figura{padding:12px 10px 6px}
     h1{max-width:none}
     .hero .wrap{padding-top:52px;padding-bottom:48px}
     section{padding:48px 0}
@@ -389,51 +399,63 @@
     <div class="grafico reveal">
       <h3>PISA 2022: quiénes quedan por debajo del nivel 2</h3>
       <p class="nota">Porcentaje de estudiantes peruanos de 15 años, por competencia evaluada.</p>
-      <div class="fila-barra">
-        <div class="nombre">Lectura</div>
-        <div class="pista" role="img" aria-label="Lectura: 50,4 por ciento por debajo del nivel 2 y 49,6 por ciento desde el nivel 2">
-          <div class="debajo" style="width:50.4%"></div><div class="desde" style="width:49.6%"></div>
-        </div>
-        <div class="valor">50,4 %</div>
-      </div>
-      <div class="fila-barra">
-        <div class="nombre">Ciencia</div>
-        <div class="pista" role="img" aria-label="Ciencia: 52,6 por ciento por debajo del nivel 2 y 47,4 por ciento desde el nivel 2">
-          <div class="debajo" style="width:52.6%"></div><div class="desde" style="width:47.4%"></div>
-        </div>
-        <div class="valor">52,6 %</div>
-      </div>
-      <div class="fila-barra">
-        <div class="nombre">Matemática</div>
-        <div class="pista" role="img" aria-label="Matemática: 66,2 por ciento por debajo del nivel 2 y 33,8 por ciento desde el nivel 2">
-          <div class="debajo" style="width:66.2%"></div><div class="desde" style="width:33.8%"></div>
-        </div>
-        <div class="valor">66,2 %</div>
+      <div class="figura" data-grafico="nivel2">
+        <noscript>
+          <table>
+            <caption>Porcentaje de estudiantes por competencia (PISA 2022)</caption>
+            <tr><th>Competencia</th><th>Por debajo del nivel 2</th><th>Nivel 2 o superior</th></tr>
+            <tr><td>Lectura</td><td>50,4 %</td><td>49,6 %</td></tr>
+            <tr><td>Ciencia</td><td>52,6 %</td><td>47,4 %</td></tr>
+            <tr><td>Matemática</td><td>66,2 %</td><td>33,8 %</td></tr>
+          </table>
+        </noscript>
       </div>
       <div class="leyenda">
         <span><i style="background:var(--acento)"></i>Por debajo del nivel 2</span>
         <span><i style="background:var(--verde)"></i>Nivel 2 o superior</span>
       </div>
+      <p class="fuente-grafico">Fuente: MINEDU, Oficina de Medición de la Calidad de los Aprendizajes, PISA 2022.</p>
+    </div>
+
+    <div class="grafico reveal">
+      <h3>PISA: qué cambió entre 2018 y 2022</h3>
+      <p class="nota">Puntaje promedio por competencia y variación respecto de 2018. El eje vertical empieza en 360 puntos.</p>
+      <div class="figura" data-grafico="puntaje">
+        <noscript>
+          <table>
+            <caption>Puntaje promedio PISA por competencia</caption>
+            <tr><th>Competencia</th><th>2018</th><th>2022</th><th>Variación</th></tr>
+            <tr><td>Lectura</td><td>401</td><td>408</td><td>+7</td></tr>
+            <tr><td>Ciencia</td><td>404</td><td>408</td><td>+4</td></tr>
+            <tr><td>Matemática</td><td>400</td><td>391</td><td>−9</td></tr>
+          </table>
+        </noscript>
+      </div>
+      <div class="leyenda">
+        <span><i style="background:var(--verde);opacity:.62"></i>2018</span>
+        <span><i style="background:var(--verde)"></i>2022</span>
+      </div>
+      <p class="fuente-grafico">Fuente: MINEDU, UMC, PISA 2022. Lectura subió 7 puntos y Ciencia 4, ninguna de las dos de forma estadísticamente significativa; Matemática bajó 9 puntos y esa caída sí es significativa.</p>
     </div>
 
     <div class="grafico reveal">
       <h3>Hogares con y sin internet en el Perú</h3>
       <p class="nota">Cuarto trimestre de 2024. Cuatro de cada diez hogares siguen sin conexión.</p>
-      <div class="fila-barra">
-        <div class="nombre">Con internet</div>
-        <div class="pista" role="img" aria-label="58,4 por ciento de los hogares con internet">
-          <div class="desde" style="width:58.4%"></div>
-        </div>
-        <div class="valor">58,4 %</div>
+      <div class="figura" data-grafico="internet">
+        <noscript>
+          <table>
+            <caption>Hogares peruanos con y sin internet, IV trimestre de 2024</caption>
+            <tr><th>Condición</th><th>Porcentaje</th></tr>
+            <tr><td>Con internet</td><td>58,4 %</td></tr>
+            <tr><td>Sin internet</td><td>41,6 %</td></tr>
+          </table>
+        </noscript>
       </div>
-      <div class="fila-barra">
-        <div class="nombre">Sin internet</div>
-        <div class="pista" role="img" aria-label="41,6 por ciento de los hogares sin internet">
-          <div class="debajo" style="width:41.6%"></div>
-        </div>
-        <div class="valor">41,6 %</div>
+      <div class="leyenda">
+        <span><i style="background:var(--verde)"></i>Con internet<b>58,4 %</b></span>
+        <span><i style="background:var(--acento)"></i>Sin internet<b>41,6 %</b></span>
       </div>
-      <div class="leyenda"><span>Fuente: INEI, 2024.</span></div>
+      <p class="fuente-grafico">Fuente: INEI, 2024.</p>
     </div>
   </div>
 </section>
@@ -684,6 +706,309 @@
   };
   document.addEventListener("scroll", marcar, { passive: true });
   marcar();
+</script>
+
+<script>
+/* Gráficos vectoriales dibujados aquí mismo, sin librerías ni CDN.
+   Se dibujan midiendo el ancho real de la tarjeta (no con viewBox escalado)
+   para que las etiquetas conserven su tamaño en móvil. Se redibujan al cambiar
+   el ancho. Los números salen de los datos de abajo, que son los del informe. */
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var TINTA = "#14110F", VERDE = "#1F3A33", ACENTO = "#C5192D",
+      LINEA = "#DFD9CD", GRIS = "#6B6B6B";
+
+  var dec = function (n) { return String(Math.round(n * 10) / 10).replace(".", ","); };
+
+  function mk(tag, at) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in at) { if (at[k] !== null && at[k] !== undefined) e.setAttribute(k, at[k]); }
+    return e;
+  }
+  function tx(x, y, s, at) {
+    var t = mk("text", { x: x, y: y, "font-size": 11, fill: GRIS,
+                         "font-family": "inherit", "font-variant-numeric": "tabular-nums" });
+    for (var k in (at || {})) t.setAttribute(k, at[k]);
+    t.textContent = s;
+    return t;
+  }
+  /* Barra con las dos esquinas de arriba redondeadas, como en la referencia. */
+  function barPath(x, y, w, h, r) {
+    if (h <= 0.5) return null;
+    r = Math.max(0, Math.min(r, w / 2, h));
+    return "M" + x + " " + (y + h) + "V" + (y + r) + "Q" + x + " " + y + " " + (x + r) + " " + y +
+           "H" + (x + w - r) + "Q" + (x + w) + " " + y + " " + (x + w) + " " + (y + r) +
+           "V" + (y + h) + "Z";
+  }
+  function tipBox(host) {
+    var d = host.querySelector(".gl-tip");
+    if (!d) { d = document.createElement("div"); d.className = "gl-tip"; host.appendChild(d); }
+    return d;
+  }
+  function showTip(host, ev, html) {
+    var d = tipBox(host), hr = host.getBoundingClientRect();
+    d.innerHTML = html;
+    var x = ev.clientX - hr.left;
+    x = Math.max(70, Math.min(hr.width - 70, x));
+    d.style.left = x + "px";
+    d.style.top = (ev.clientY - hr.top) + "px";
+    d.setAttribute("data-on", "1");
+  }
+  function hideTip(host) { tipBox(host).setAttribute("data-on", "0"); }
+
+  /* Ancho util de la tarjeta: clientWidth incluye el padding, y el SVG vive en
+     la caja de contenido. Usarlo directo dibujaba a 340 y mostraba a 320,
+     estirando las etiquetas un 6%. */
+  function anchoUtil(host) {
+    var cs = window.getComputedStyle(host);
+    var pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    return Math.round(host.clientWidth - pad);
+  }
+
+  /* Ejes, guías punteadas y barras agrupadas. */
+  function barras(host, cfg) {
+    var W = anchoUtil(host) || 600;
+    if (W < 200) return;
+    var angosto = W < 430;
+    var H = angosto ? 244 : 276;
+
+    Array.prototype.forEach.call(host.querySelectorAll("svg"), function (s) { s.remove(); });
+    var svg = mk("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H,
+                          role: "img", "aria-label": cfg.aria });
+    svg.style.display = "block";
+    svg.style.width = "100%";
+    svg.style.height = "auto";
+    host.appendChild(svg);
+
+    /* Margen izquierdo medido: la etiqueta mas ancha del eje manda. Fijarlo
+       hacia que "100%" se saliera del SVG en pantallas de 390 px. */
+    var yLabels = cfg.ticks.map(function (v) { return cfg.yFmt(v); });
+    var probe = mk("text", { x: 0, y: 0, "font-size": 11, "font-family": "inherit",
+                             "font-variant-numeric": "tabular-nums", visibility: "hidden" });
+    svg.appendChild(probe);
+    var anchoMax = 0;
+    if (probe.getComputedTextLength) {
+      yLabels.forEach(function (s) {
+        probe.textContent = s;
+        anchoMax = Math.max(anchoMax, probe.getComputedTextLength());
+      });
+    }
+    svg.removeChild(probe);
+    if (!anchoMax) { anchoMax = Math.max.apply(null, yLabels.map(function (s) { return s.length * 6.2; })); }
+
+    var m = { t: 30, r: 10, b: 34, l: Math.max(24, Math.ceil(anchoMax) + 9) };
+    var pw = W - m.l - m.r, ph = H - m.t - m.b;
+
+    var sy = function (v) { return m.t + ph - (v - cfg.yMin) / (cfg.yMax - cfg.yMin) * ph; };
+
+    cfg.ticks.forEach(function (v) {
+      var y = Math.round(sy(v)) + .5;
+      svg.appendChild(mk("line", { x1: m.l, x2: W - m.r, y1: y, y2: y,
+                                   stroke: LINEA, "stroke-width": 1, "stroke-dasharray": "3 3" }));
+      svg.appendChild(tx(m.l - 7, y + 4, cfg.yFmt(v), { "text-anchor": "end" }));
+    });
+    svg.appendChild(mk("line", { x1: m.l, x2: W - m.r, y1: m.t + ph, y2: m.t + ph,
+                                 stroke: LINEA, "stroke-width": 1 }));
+
+    var n = cfg.cats.length, k = cfg.series.length;
+    var gw = pw / n;
+    var util = gw * (n > 1 ? .54 : .34);
+    var hueco = k > 1 ? Math.min(11, util * .13) : 0;
+    var bw = Math.max(8, (util - hueco * (k - 1)) / k);
+
+    cfg.cats.forEach(function (cat, i) {
+      var gx = m.l + gw * i + (gw - util) / 2;
+      cfg.series.forEach(function (s, j) {
+        var v = s.values[i], x = gx + j * (bw + hueco), y = sy(v), h = m.t + ph - y;
+        var d = barPath(x, y, bw, h, 5);
+        if (d) {
+          svg.appendChild(mk("path", { d: d, fill: s.color,
+                                       "fill-opacity": s.opacity === undefined ? 1 : s.opacity }));
+          svg.appendChild(tx(x + bw / 2, y - 8, cfg.vFmt(v),
+            { "text-anchor": "middle", "font-size": angosto ? 10 : 10.5,
+              fill: TINTA, "font-weight": 600 }));
+        }
+      });
+
+      /* Variacion anotada arriba de cada grupo: el eje de puntajes no arranca
+         en cero, y sin el delta explicito la diferencia se lee exagerada. */
+      if (cfg.delta) {
+        var dv = cfg.delta[i];
+        svg.appendChild(tx(m.l + gw * i + gw / 2, m.t - 13,
+          (dv > 0 ? "+" : dv < 0 ? "\u2212" : "") + Math.abs(dv),
+          { "text-anchor": "middle", "font-size": angosto ? 10.5 : 11,
+            "font-weight": 700, fill: dv < 0 ? ACENTO : VERDE }));
+      }
+
+      svg.appendChild(tx(m.l + gw * i + gw / 2, m.t + ph + 19, cat,
+        { "text-anchor": "middle", "font-size": angosto ? 10.5 : 11.5, fill: GRIS }));
+
+      var hit = mk("rect", { x: m.l + gw * i, y: m.t, width: gw, height: ph, fill: "transparent" });
+      hit.style.cursor = "default";
+      hit.addEventListener("pointermove", function (ev) {
+        var h = "<b>" + cat + "</b>";
+        cfg.series.forEach(function (s) {
+          h += "<br>" + s.name + ": <b>" + cfg.vFmt(s.values[i]) + (cfg.sufijo || "") + "</b>";
+        });
+        if (cfg.delta) {
+          var dv = cfg.delta[i];
+          h += "<br>Variaci\u00f3n: <b>" + (dv > 0 ? "+" : dv < 0 ? "\u2212" : "") + Math.abs(dv) + "</b>";
+        }
+        showTip(host, ev, h);
+      });
+      hit.addEventListener("pointerleave", function () { hideTip(host); });
+      svg.appendChild(hit);
+    });
+
+    host.appendChild(svg);
+  }
+
+  /* Dona para una sola proporción, con el valor protagonista al centro. */
+  function dona(host, cfg) {
+    var W = anchoUtil(host) || 600;
+    if (W < 200) return;
+    var H = W < 430 ? 250 : 262;
+    var cx = W / 2, cy = H / 2 + 2;
+    var r1 = Math.min(H * .44, W * .30), r0 = r1 * .66;
+    Array.prototype.forEach.call(host.querySelectorAll("svg"), function (s) { s.remove(); });
+    var svg = mk("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H,
+                          role: "img", "aria-label": cfg.aria });
+    svg.style.display = "block";
+    svg.style.width = "100%";
+    svg.style.height = "auto";
+
+    var total = cfg.parts.reduce(function (a, p) { return a + p.value; }, 0);
+    var a = -Math.PI / 2, gap = .034;
+    cfg.parts.forEach(function (p) {
+      var span = (p.value / total) * Math.PI * 2;
+      var a0 = a + gap / 2, a1 = a + span - gap / 2;
+      var large = (a1 - a0) > Math.PI ? 1 : 0;
+      var pt = function (ang, rad) { return [cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)]; };
+      var A = pt(a0, r1), B = pt(a1, r1), C = pt(a1, r0), D = pt(a0, r0);
+      var d = "M" + A[0] + " " + A[1] +
+              "A" + r1 + " " + r1 + " 0 " + large + " 1 " + B[0] + " " + B[1] +
+              "L" + C[0] + " " + C[1] +
+              "A" + r0 + " " + r0 + " 0 " + large + " 0 " + D[0] + " " + D[1] + "Z";
+      var path = mk("path", { d: d, fill: p.color });
+      svg.appendChild(path);
+      path.addEventListener("pointermove", function (ev) {
+        showTip(host, ev, "<b>" + p.name + "</b><br>" + dec(p.value) + " %");
+      });
+      path.addEventListener("pointerleave", function () { hideTip(host); });
+      a += span;
+    });
+
+    var v = cfg.parts[0];
+    /* El numero tiene que caber en el hueco, no en el radio exterior: se
+       dimensiona por r0 para no rozar el borde interior, y el bloque se centra
+       verticalmente por su altura real (cap-height + separacion + etiqueta). */
+    var fValor = Math.max(18, Math.round(Math.min(r1 * .34, r0 * .45)));
+    var hNum = fValor * .72, hLbl = 11.5, sep = 5;
+    /* dominant-baseline:central centra el texto en la coordenada y, sin tener
+       que adivinar la linea base. Asi el bloque queda simetrico respecto de cy. */
+    var yNum = Math.round(cy - (sep + hLbl) / 2);
+    var yLbl = Math.round(cy + hNum / 2 + sep);
+    var t1 = mk("text", { x: cx, y: yNum, "text-anchor": "middle",
+                          "dominant-baseline": "central",
+                          "font-size": fValor, "font-weight": 700,
+                          fill: TINTA, "font-family": "inherit" });
+    t1.textContent = dec(v.value) + " %";
+    svg.appendChild(t1);
+    var t2 = mk("text", { x: cx, y: yLbl, "text-anchor": "middle",
+                          "dominant-baseline": "central",
+                          "font-size": hLbl, fill: GRIS, "font-family": "inherit" });
+    t2.textContent = v.name;
+    svg.appendChild(t2);
+
+    host.appendChild(svg);
+  }
+
+  var G = {};
+
+  G.nivel2 = function (host) {
+    barras(host, {
+      cats: ["Lectura", "Ciencia", "Matemática"],
+      series: [
+        { name: "Por debajo del nivel 2", color: ACENTO, values: [50.4, 52.6, 66.2] },
+        { name: "Nivel 2 o superior", color: VERDE, values: [49.6, 47.4, 33.8] }
+      ],
+      yMin: 0, yMax: 100, ticks: [0, 25, 50, 75, 100],
+      yFmt: function (v) { return v + "%"; },
+      vFmt: function (v) { return dec(v); },
+      sufijo: " %",
+      aria: "Barras agrupadas. Porcentaje de estudiantes peruanos de 15 años por competencia, PISA 2022. " +
+            "Lectura: 50,4 % por debajo del nivel 2 y 49,6 % en nivel 2 o superior. " +
+            "Ciencia: 52,6 % y 47,4 %. Matemática: 66,2 % y 33,8 %."
+    });
+  };
+
+  G.puntaje = function (host) {
+    barras(host, {
+      cats: ["Lectura", "Ciencia", "Matemática"],
+      series: [
+        { name: "2018", color: VERDE, opacity: .62, values: [401, 404, 400] },
+        { name: "2022", color: VERDE, values: [408, 408, 391] }
+      ],
+      delta: [7, 4, -9],
+      yMin: 360, yMax: 420, ticks: [360, 375, 390, 405, 420],
+      yFmt: function (v) { return String(v); },
+      vFmt: function (v) { return String(v); },
+      sufijo: "",
+      aria: "Barras agrupadas, eje de 360 a 420 puntos. Puntaje promedio PISA por competencia. " +
+            "Lectura: 401 en 2018 y 408 en 2022. Ciencia: 404 y 408. Matemática: 400 y 391."
+    });
+  };
+
+  G.internet = function (host) {
+    dona(host, {
+      parts: [
+        { name: "con internet", value: 58.4, color: VERDE },
+        { name: "sin internet", value: 41.6, color: ACENTO }
+      ],
+      aria: "Dona. Hogares peruanos en el cuarto trimestre de 2024: 58,4 % con internet y 41,6 % sin internet."
+    });
+  };
+
+  function pintar(forzar) {
+    var nodos = document.querySelectorAll("[data-grafico]");
+    Array.prototype.forEach.call(nodos, function (h) {
+      var fn = G[h.getAttribute("data-grafico")];
+      if (!fn) return;
+      var w = anchoUtil(h);
+      if (w < 200) return;
+      if (!forzar && h.dataset.ancho === String(w)) return;
+      h.dataset.ancho = String(w);
+      fn(h);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { pintar(false); });
+  } else {
+    pintar(false);
+  }
+
+  /* El ancho de la tarjeta puede cambiar sin que cambie el de la ventana
+     (barra de scroll, rotacion, zoom). Un ResizeObserver evita que el SVG quede
+     dibujado con un ancho viejo y se estire deformando las etiquetas. */
+  if (typeof ResizeObserver === "function") {
+    var pend = null;
+    var ro = new ResizeObserver(function () {
+      clearTimeout(pend);
+      pend = setTimeout(function () { pintar(false); }, 120);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-grafico]"), function (h) {
+      ro.observe(h);
+    });
+  }
+
+  var t = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(t);
+    t = setTimeout(function () { pintar(true); }, 150);
+  });
+})();
 </script>
 </body>
 </html>
