@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La brecha que no se ve — juego educativo ODS 4</title>
+<style>
+  :root{
+    --fondo:#F6F4EF; --tinta:#14110F; --acento:#C5192D; --verde:#1F3A33;
+    --gris:#6B6B6B; --linea:#DCD7CC; --carta:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+       font-family:"Segoe UI",Calibri,Arial,sans-serif;line-height:1.55}
+  .marco{max-width:820px;margin:0 auto;padding:28px 22px 60px}
+  header{border-bottom:2px solid var(--tinta);padding-bottom:14px;margin-bottom:26px}
+  .etiqueta{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acento);font-weight:700}
+  h1{font-size:30px;line-height:1.2;margin:8px 0 6px}
+  .bajada{color:var(--gris);font-size:15px;margin:0}
+  .barra{display:flex;gap:6px;margin:22px 0 18px}
+  .barra i{height:5px;flex:1;background:var(--linea);border-radius:3px}
+  .barra i.hecho{background:var(--acento)}
+  .carta{background:var(--carta);border:1px solid var(--linea);border-radius:10px;padding:24px}
+  .pregunta{font-size:19px;font-weight:700;margin:0 0 16px}
+  .dato{font-size:13px;color:var(--gris);margin:0 0 18px}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--linea);
+          background:#fff;color:var(--tinta);text-align:left;padding:14px 16px;width:100%;
+          margin-bottom:10px;transition:border-color .12s,background .12s}
+  button:hover:not(:disabled){border-color:var(--tinta)}
+  button:disabled{cursor:default}
+  button.elegida{border-color:var(--tinta);border-width:2px}
+  button.bien{border-color:var(--verde);background:#EDF3F0}
+  button.mal{border-color:var(--acento);background:#FBEDEE}
+  .retro{border-left:3px solid var(--acento);padding:12px 16px;margin:16px 0 0;
+          background:#FBF7F2;font-size:14.5px;display:none}
+  .retro b{display:block;margin-bottom:4px}
+  .retro.fuente{border-left-color:var(--gris);font-size:13px;color:var(--gris);background:transparent;padding:8px 16px}
+  .acciones{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+  .acciones button{width:auto;padding:12px 22px;background:var(--tinta);color:#fff;
+                    border:none;font-weight:700}
+  .acciones button.sec{background:#fff;color:var(--tinta);border:1px solid var(--tinta);font-weight:400}
+  .reparto{display:grid;gap:14px;margin:18px 0}
+  .fila label{display:flex;justify-content:space-between;font-size:14.5px;font-weight:600}
+  .fila input{width:100%;margin-top:6px;accent-color:var(--acento)}
+  .resto{font-size:13px;color:var(--gris);text-align:right}
+  .marcador{font-size:13px;color:var(--gris);display:flex;justify-content:space-between}
+  .final{text-align:center;padding:8px 0}
+  .final .puntaje{font-size:52px;font-weight:700;line-height:1;margin:6px 0}
+  .final .puntaje small{font-size:18px;color:var(--gris);font-weight:400}
+  .lista{text-align:left;margin:20px auto 0;max-width:560px}
+  .lista li{margin-bottom:10px;font-size:14.5px}
+  footer{margin-top:34px;font-size:12.5px;color:var(--gris);border-top:1px solid var(--linea);padding-top:14px}
+  footer p{margin:4px 0}
+  .oculto{display:none}
+</style>
+</head>
+<body>
+<div class="marco">
+
+  <header>
+    <div class="etiqueta">ODS 4 · Educación de calidad</div>
+    <h1>La brecha que no se ve</h1>
+    <p class="bajada">Un juego de ocho decisiones sobre la crisis mundial de aprendizaje.
+       Al final vas a poder citar tres cifras y explicar por qué el acceso no basta.</p>
+  </header>
+
+  <div class="marcador">
+    <span id="posicion">Pregunta 1 de 8</span>
+    <span id="aciertos">Aciertos: 0</span>
+  </div>
+  <div class="barra" id="barra">
+    <i class="hecho"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <main class="carta" id="carta"></main>
+
+  <footer>
+    <p><strong>Fuentes citadas en el juego</strong></p>
+    <p>UNESCO (2023). Informe de seguimiento de la educación en el mundo 2023: Tecnología en la educación.</p>
+    <p>Banco Mundial (2022). El estado de la pobreza de aprendizajes: actualización de 2022.</p>
+    <p>UNICEF y UIT (2020). ¿Cuántos niños y jóvenes tienen acceso a internet en casa?</p>
+  </footer>
+</div>
+
+<script>
+const preguntas = [
+  {
+    texto: "¿Cuántos niños y jóvenes en edad escolar están fuera de la escuela en el mundo?",
+    opciones: ["25 millones", "250 millones", "1.300 millones", "70 millones"],
+    correcta: 1,
+    retro: "250 millones, y la cifra subió: son 6 millones más que en 2021. La matrícula dejó de crecer y la pandemia borró el avance de una década.",
+    fuente: "UNESCO, 2023."
+  },
+  {
+    texto: "La “pobreza de aprendizajes” mide algo distinto a la asistencia. ¿Qué mide?",
+    opciones: [
+      "El porcentaje de niños que no tiene útiles escolares",
+      "El porcentaje de niños de 10 años que no comprende un texto sencillo",
+      "El porcentaje de escuelas sin electricidad",
+      "El gasto público en educación"
+    ],
+    correcta: 1,
+    retro: "Mide comprensión lectora a los 10 años. Un niño puede estar matriculado todos los días y no aprender: por eso la asistencia no alcanza como indicador.",
+    fuente: "Banco Mundial, 2022."
+  },
+  {
+    texto: "En países de ingreso bajo y medio, ¿qué porcentaje de niños de 10 años no comprende un texto sencillo?",
+    opciones: ["El 30 %", "El 50 %", "El 70 %", "El 90 %"],
+    correcta: 2,
+    retro: "El 70 %, y no es un dato de países “vulnerables” en general: es de países de ingreso bajo y medio, que es una categoría distinta y verificable.",
+    fuente: "Banco Mundial, 2022."
+  },
+  {
+    texto: "Si un niño está matriculado, ¿se puede dar por hecho que está aprendiendo?",
+    opciones: ["Sí, la matrícula garantiza el aprendizaje", "No, son dos cosas distintas"],
+    correcta: 1,
+    retro: "No. Con el 70 % sin comprensión lectora, la mayor parte de los niños que sí asisten no alcanza el nivel mínimo. La brecha ya no está solo en la puerta de la escuela.",
+    fuente: "Banco Mundial, 2022."
+  },
+  {
+    texto: "¿Cuántos niños en edad escolar no tienen acceso a internet en su casa?",
+    opciones: ["1 de cada 10", "1 de cada 3", "2 de cada 3", "Casi ninguno"],
+    correcta: 2,
+    retro: "Dos de cada tres: 1.300 millones de niños de 3 a 17 años. Sin conexión en casa, cualquier solución de educación a distancia deja afuera a la mayoría.",
+    fuente: "UNICEF y UIT, 2020."
+  },
+  {
+    texto: "En América Latina y el Caribe, ¿qué porcentaje de niños de 3 a 17 años no tiene internet en casa?",
+    opciones: ["El 12 %", "El 29 %", "El 49 %", "El 88 %"],
+    correcta: 2,
+    retro: "El 49 %, unos 74 millones de niños. Es la mitad de la región: la brecha digital no es solo un problema de países pobres, también es interna.",
+    fuente: "UNICEF y UIT, 2020."
+  },
+  {
+    texto: "¿Qué mide la meta 4.1 del ODS 4, más allá de que todos estén matriculados?",
+    opciones: [
+      "Que todos terminen primaria y secundaria con resultados de aprendizaje pertinentes y efectivos",
+      "Que todos tengan un celular con internet",
+      "Que se construyan más escuelas",
+      "Que se reduzca el número de docentes por aula"
+    ],
+    correcta: 0,
+    retro: "La meta pone el resultado de aprendizaje dentro del objetivo, no solo la cobertura. Es la diferencia entre abrir la puerta y asegurar que salgan sabiendo leer.",
+    fuente: "ONU, Agenda 2030, meta 4.1."
+  },
+  {
+    tipo: "reparto",
+    texto: "Te toca decidir. Tienes 100 de presupuesto para cerrar la brecha en un distrito. ¿Cómo lo repartes?",
+    filas: [
+      {id: "conectividad", nombre: "Conectividad y equipos"},
+      {id: "docentes", nombre: "Formación de docentes"},
+      {id: "materiales", nombre: "Materiales y bibliotecas"}
+    ],
+    retro: "No hay una sola palanca. La conectividad sin docentes formados deja el equipo apagado; los materiales sin conexión no llegan a quien está aislado; los docentes sin materiales no tienen con qué enseñar. Las tres cifras del juego apuntan a tres brechas distintas y ninguna se cierra sola.",
+    fuente: "El reparto es una simulación didáctica; las brechas, con fuente, son las tres cifras anteriores."
+  }
+];
+
+const carta = document.getElementById("carta");
+const barra = document.getElementById("barra").children;
+const posicion = document.getElementById("posicion");
+const marcador = document.getElementById("aciertos");
+let indice = 0, aciertos = 0, respondida = false;
+
+function pintarBarra(){
+  for (let i = 0; i < barra.length; i++)
+    barra[i].className = i <= indice ? "hecho" : "";
+  posicion.textContent = indice < preguntas.length
+    ? `Caso ${indice + 1} de ${preguntas.length}`
+    : "Resultado";
+}
+
+function pintarPregunta(){
+  if (indice >= preguntas.length) { pintarFinal(); return; }
+  const p = preguntas[indice];
+  respondida = false;
+  pintarBarra();
+  carta.innerHTML = "";
+
+  if (p.tipo === "reparto") return pintarReparto(p);
+
+  const h = document.createElement("p");
+  h.className = "pregunta";
+  h.textContent = p.texto;
+  carta.appendChild(h);
+
+  const cont = document.createElement("div");
+  p.opciones.forEach((texto, i) => {
+    const b = document.createElement("button");
+    b.textContent = texto;
+    b.addEventListener("click", () => responder(i, p, cont));
+    cont.appendChild(b);
+  });
+  carta.appendChild(cont);
+  carta.appendChild(retro(p));
+}
+
+function retro(p){
+  const caja = document.createElement("div");
+  caja.className = "retro";
+  const titulo = document.createElement("b");
+  caja.appendChild(titulo);
+  const cuerpo = document.createElement("span");
+  cuerpo.textContent = p.retro;
+  caja.appendChild(cuerpo);
+  const fuente = document.createElement("div");
+  fuente.className = "retro fuente";
+  fuente.textContent = "Fuente: " + p.fuente;
+  caja.appendChild(fuente);
+  return caja;
+}
+
+function responder(elegida, p, cont){
+  if (respondida) return;
+  respondida = true;
+  const botones = [...cont.querySelectorAll("button")];
+  botones.forEach((b, i) => {
+    b.disabled = true;
+    if (i === p.correcta) b.classList.add("bien");
+    if (i === elegida && elegida !== p.correcta) b.classList.add("mal");
+    if (i === elegida) b.classList.add("elegida");
+  });
+  const bien = elegida === p.correcta;
+  if (bien) aciertos++;
+  marcador.textContent = "Aciertos: " + aciertos;
+
+  const caja = carta.querySelector(".retro");
+  caja.style.display = "block";
+  caja.querySelector("b").textContent = bien ? "Correcto. Así se resuelve:" : "No era esa. Así se resuelve:";
+
+  const acciones = document.createElement("div");
+  acciones.className = "acciones";
+  const siguiente = document.createElement("button");
+  siguiente.textContent = indice === preguntas.length - 1 ? "Ver resultado" : "Siguiente";
+  siguiente.addEventListener("click", () => { indice++; pintarPregunta(); });
+  acciones.appendChild(siguiente);
+  carta.appendChild(acciones);
+}
+
+function pintarReparto(p){
+  const h = document.createElement("p");
+  h.className = "pregunta";
+  h.textContent = p.texto;
+  carta.appendChild(h);
+
+  const cont = document.createElement("div");
+  cont.className = "reparto";
+  const valores = {};
+  const resto = document.createElement("div");
+  resto.className = "resto";
+
+  p.filas.forEach(f => {
+    valores[f.id] = 0;
+    const fila = document.createElement("div");
+    fila.className = "fila";
+    const et = document.createElement("label");
+    et.innerHTML = `<span>${f.nombre}</span><span data-valor="${f.id}">0</span>`;
+    const rango = document.createElement("input");
+    rango.type = "range"; rango.min = 0; rango.max = 100; rango.step = 5;
+    rango.setAttribute("aria-label", f.nombre);
+    rango.addEventListener("input", () => {
+      const sumaOtros = Object.entries(valores)
+        .filter(([k]) => k !== f.id)
+        .reduce((s, [, v]) => s + v, 0);
+      let v = Number(rango.value);
+      if (sumaOtros + v > 100) v = 100 - sumaOtros;
+      rango.value = v;
+      valores[f.id] = v;
+      et.querySelector(`[data-valor="${f.id}"]`).textContent = v;
+      resto.textContent = "Te queda por repartir: " + (100 - suma() );
+      boton.disabled = suma() !== 100;
+    });
+    fila.appendChild(et);
+    fila.appendChild(rango);
+    cont.appendChild(fila);
+  });
+
+  const suma = () => Object.values(valores).reduce((a, b) => a + b, 0);
+  resto.textContent = "Te queda por repartir: 100";
+  carta.appendChild(cont);
+  carta.appendChild(resto);
+
+  const caja = retro(p);
+  carta.appendChild(caja);
+
+  const acciones = document.createElement("div");
+  acciones.className = "acciones";
+  const boton = document.createElement("button");
+  boton.textContent = "Cerrar el reparto y ver el resultado";
+  boton.disabled = true;
+  boton.addEventListener("click", () => {
+    caja.style.display = "block";
+    boton.disabled = true;
+    const ver = document.createElement("button");
+    ver.textContent = "Ver resultado";
+    ver.addEventListener("click", () => { indice++; pintarPregunta(); });
+    acciones.appendChild(ver);
+  });
+  acciones.appendChild(boton);
+  carta.appendChild(acciones);
+}
+
+function pintarFinal(){
+  pintarBarra();
+  // El reparto no se acierta ni se falla: se suma solo sobre las preguntas con respuesta correcta.
+  const total = preguntas.filter(p => p.tipo !== "reparto").length;
+  const tercios = Math.round(aciertos / total * 10);
+  let mensaje;
+  if (aciertos >= total - 1) mensaje = "Puedes defender las tres cifras y explicar por qué el acceso no alcanza.";
+  else if (aciertos >= Math.ceil(total / 2)) mensaje = "Tienes la idea central. Repasa las cifras antes de exponer: son las que se citan.";
+  else mensaje = "Vuelve a jugar con las fuentes a la vista. El juego está para eso, no para acertar de memoria.";
+
+  carta.innerHTML = `
+    <div class="final">
+      <div class="etiqueta">Resultado</div>
+      <div class="puntaje">${aciertos}<small> / ${total}</small></div>
+      <p class="pregunta" style="margin-top:10px">${mensaje}</p>
+      <ul class="lista">
+        <li><strong>250 millones</strong> de niños y jóvenes fuera de la escuela (UNESCO, 2023).</li>
+        <li><strong>70 %</strong> de los niños de 10 años en países de ingreso bajo y medio no comprende un texto sencillo (Banco Mundial, 2022).</li>
+        <li><strong>2 de cada 3</strong> niños en edad escolar no tienen internet en casa (UNICEF y UIT, 2020).</li>
+      </ul>
+      <div class="acciones" style="justify-content:center">
+        <button class="sec" id="otra">Volver a jugar</button>
+      </div>
+    </div>`;
+  document.getElementById("otra").addEventListener("click", () => {
+    indice = 0; aciertos = 0; marcador.textContent = "Aciertos: 0"; pintarPregunta();
+  });
+}
+
+function portada(){
+  pintarBarra();
+  posicion.textContent = "Portada";
+  marcador.textContent = "Aciertos: 0";
+  carta.innerHTML = `
+    <div class="etiqueta">Recurso educativo multimedia · ODS 4</div>
+    <p class="pregunta" style="font-size:26px;margin:10px 0 8px">¿Qué brecha es?</p>
+    <p style="margin:0 0 14px;font-size:15.5px">
+      Ocho casos sobre la educación en el mundo. En cada uno eliges una respuesta y el juego te
+      explica el método: de dónde sale la cifra, qué mide y por qué las otras opciones no sirven.
+      No se trata de acertar de memoria, se trata de poder defender el dato.
+    </p>
+    <ul style="margin:0 0 6px;padding-left:20px;font-size:14.5px;color:#3B3733">
+      <li>Siete casos con respuesta y fuente citada.</li>
+      <li>Un ejercicio final de reparto de presupuesto entre las tres brechas.</li>
+      <li>Al terminar, las tres cifras con las que se sostiene cualquier exposición del ODS 4.</li>
+    </ul>
+    <div class="acciones">
+      <button id="empezar">Empezar el recorrido</button>
+    </div>
+    <p style="margin-top:18px;font-size:13px;color:#6B6B6B">
+      <a href="./" style="color:#1F3A33">Volver al sitio del proyecto</a>
+    </p>`;
+  document.getElementById("empezar").addEventListener("click", () => {
+    indice = 0; aciertos = 0; marcador.textContent = "Aciertos: 0"; pintarPregunta();
+  });
+}
+
+portada();
+</script>
+</body>
+</html>
