@@ -804,38 +804,45 @@
     <div class="cabeza"><span class="numsec">Sección 10</span></div>
     <h2>Uso de inteligencia artificial</h2>
     <p class="prosa">
-      Se usaron dos herramientas de IA. En las dos, la regla fue la misma: la herramienta produce,
-      la persona verifica. Ninguna cifra se publicó sin volver a la fuente original.
+      Se usaron dos herramientas de IA como apoyo para investigar, ordenar y revisar la información.
+      No sustituyen el criterio del equipo: el enfoque, la selección de las fuentes y la decisión de
+      qué se publica son del equipo. Ninguna cifra se publicó sin volver al documento original.
     </p>
     <div class="rejilla g2 reveal" style="margin-top:24px">
       <article class="carta">
-        <div class="rotulo">Herramienta 1</div>
-        <h3>Asistente de IA conversacional</h3>
-        <p>Se usó para ordenar el contenido por secciones y para verificar el alcance de cada cifra.
-           Sirvió para detectar tres imprecisiones: «países vulnerables» por «países de ingreso bajo
-           y medio», la cifra de UNESCO que circulaba sin año, y una versión en cuestionario que no
-           respondía a la consigna y se descartó.</p>
-        <p><b>Límite:</b> no avisa cuándo un dato quedó desactualizado. Repitió la cifra de 250
-           millones sin señalar que UNESCO ya publicó 251 para 2023 y 272 en su actualización de 2025.</p>
+        <div class="rotulo">Apoyo a la investigación</div>
+        <h3>DeepSeek</h3>
+        <p>Modelo de lenguaje usado para ordenar la información de cada sección y para contrastar el
+           alcance de las cifras. Aportó tres correcciones concretas: precisó que el 70 % corresponde
+           a países de ingreso bajo y medio y no a «países vulnerables»; advirtió que la cifra de
+           UNESCO circulaba sin año; y propuso una versión en cuestionario que se descartó por no
+           responder a la consigna.</p>
+        <p><b>Límite observado:</b> no avisa cuándo un dato quedó desactualizado. Repitió los 250
+           millones sin señalar que UNESCO ya publicó 251 para 2023 y 272 en su actualización de 2025,
+           así que cada cifra se verificó contra el informe antes de citarla.</p>
       </article>
       <article class="carta">
-        <div class="rotulo">Herramienta 2</div>
+        <div class="rotulo">Apoyo técnico</div>
         <h3>Agente de IA para código</h3>
-        <p>Se usó para construir los tres gráficos con ejes, guías y tooltip. Quedaron publicados y
-           probados en pantalla de 390 px, con los valores leídos directamente del gráfico.</p>
-        <p><b>Límite:</b> no comprende el significado del dato, dibuja lo que se le pide. Los valores
-           se comprobaron uno a uno contra la tabla y contra el informe del MINEDU.</p>
+        <p>Se usó para resolver una parte técnica que el equipo no dominaba: los tres gráficos con
+           ejes, guías y tooltip. El equipo definió qué se grafica y con qué datos; la herramienta
+           construyó el dibujo.</p>
+        <p><b>Límite observado:</b> no comprende el significado del dato, dibuja lo que se le pide.
+           Los valores se comprobaron uno a uno contra la tabla y contra el informe del MINEDU, y se
+           corrigió una animación que podía dejar el contenido invisible.</p>
       </article>
     </div>
     <div class="prompt">
-      <div class="rotulo">Prompt de la herramienta 1</div>
-      <p>«Usa solo cifras verificables, con institución y año, y dime el alcance exacto de cada una.
-      No inventes datos ni enlaces.»</p>
+      <div class="rotulo">Prompt usado con DeepSeek</div>
+      <p>«Necesito información para la página del ODS 4, con nuestro tema: educación en el mundo y el
+      desafío de cerrar la brecha global. Usa solo cifras verificables, con institución y año, y dime
+      el alcance exacto de cada una. No inventes datos ni enlaces.»</p>
     </div>
     <div class="prompt">
-      <div class="rotulo">Prompt de la herramienta 2</div>
-      <p>«No cambies los textos ni las secciones, no inventes series y verifica que los números que
-      dibuja coincidan con la tabla.»</p>
+      <div class="rotulo">Prompt usado con el agente de código</div>
+      <p>«Reemplaza los gráficos de divs por tres gráficos vectoriales con ejes, guías, leyenda y
+      tooltip, sin librerías externas. No cambies los textos ni las secciones, no inventes series y
+      verifica que los números que dibuja coincidan con la tabla.»</p>
     </div>
   </div>
 </section>
