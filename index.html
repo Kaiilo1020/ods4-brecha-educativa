@@ -670,6 +670,10 @@
     bloques.forEach(b => b.classList.add("visto"));
   }
 
+  // Red de seguridad: si el observador no dispara (ventana diminuta, print, navegador raro),
+  // todo el contenido se muestra igual. Una página evaluada no puede quedar en blanco.
+  setTimeout(() => bloques.forEach(b => b.classList.add("visto")), 1200);
+
   const enlaces = [...document.querySelectorAll("nav a")];
   const secciones = enlaces.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
   const marcar = () => {
