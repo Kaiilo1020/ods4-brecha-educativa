@@ -104,6 +104,8 @@
   .ficha > div{background:var(--carta);padding:18px 20px}
   .ficha .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);font-weight:700;margin-bottom:6px}
   .ficha .v{font-size:15px;font-weight:600}
+  .ficha .retrato{padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;max-height:154px}
+  .ficha .retrato svg{display:block;width:100%;height:100%}
   .integrantes{grid-column:1/-1}
   .integrantes ol{margin:8px 0 0;padding-left:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
   .integrantes li{display:flex;gap:10px;align-items:baseline;font-size:14.5px}
@@ -160,6 +162,7 @@
   .recurso h3{font-size:17px;margin:6px 0 6px}
   .recurso p{font-size:14px;color:#3B3733;margin:0 0 16px}
   .recurso .enlace{font-weight:700;font-size:14px;text-decoration:none;border-bottom:2px solid var(--acento);padding-bottom:2px}
+  .recurso .enlace.secundario{display:inline-block;margin-top:10px;margin-left:14px;border-bottom:none;font-weight:600;color:var(--gris);text-decoration:underline}
 
   .refs{margin-top:26px;padding:0;list-style:none}
   .refs li{border-top:1px solid var(--linea);padding:16px 0;font-size:14.5px}
@@ -223,13 +226,52 @@
       <pattern id="trama" width="36" height="36" patternUnits="userSpaceOnUse">
         <path d="M0 36 L36 0" stroke="#DFD9CD" stroke-width="1"/>
       </pattern>
+      <linearGradient id="velo" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F7F5F0"/>
+        <stop offset=".55" stop-color="#F5F2EC"/>
+        <stop offset="1" stop-color="#EFEAE0"/>
+      </linearGradient>
+      <radialGradient id="halo" cx=".78" cy=".42" r=".55">
+        <stop offset="0" stop-color="#C5192D" stop-opacity=".07"/>
+        <stop offset="1" stop-color="#C5192D" stop-opacity="0"/>
+      </radialGradient>
     </defs>
-    <rect width="1200" height="520" fill="url(#trama)" opacity=".55"/>
-    <circle cx="1010" cy="120" r="150" fill="#C5192D" opacity=".05"/>
-    <circle cx="1080" cy="380" r="90" fill="#1F3A33" opacity=".05"/>
-    <g fill="none" stroke="#C5192D" stroke-width="2" opacity=".25">
-      <path d="M860 420 h210"/><path d="M860 420 v-90"/><path d="M897 420 v-140"/>
-      <path d="M934 420 v-60"/><path d="M971 420 v-190"/><path d="M1008 420 v-110"/>
+
+    <rect width="1200" height="520" fill="url(#velo)"/>
+    <rect width="1200" height="520" fill="url(#trama)" opacity=".45"/>
+    <rect width="1200" height="520" fill="url(#halo)"/>
+
+    <!-- Globo terraqueo: el mundo como sujeto del derecho a la educacion -->
+    <g fill="none" stroke="#1F3A33" stroke-width="2" stroke-linecap="round" opacity=".14">
+      <circle cx="988" cy="196" r="92"/>
+      <ellipse cx="988" cy="196" rx="38" ry="92"/>
+      <path d="M898 168c56 26 124 26 180 0"/>
+      <path d="M898 224c56-26 124-26 180 0"/>
+      <path d="M900 196h176"/>
+    </g>
+
+    <!-- Libro abierto -->
+    <g fill="none" stroke="#C5192D" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity=".13">
+      <path d="M898 432c34-18 74-18 90-6 16-12 56-12 90 6v-74c-34-18-74-18-90-6-16-12-56-12-90 6z"/>
+      <path d="M988 426v-74"/>
+      <path d="M918 388c18-7 40-7 54-1"/>
+      <path d="M1006 387c14-6 36-6 54 1"/>
+    </g>
+
+    <!-- Birrete -->
+    <g fill="none" stroke="#1F3A33" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity=".12">
+      <path d="M846 96l62-26 62 26-62 26z"/>
+      <path d="M884 108v26c0 8 48 8 48 0v-26"/>
+      <path d="M970 96v34"/>
+      <circle cx="970" cy="134" r="4"/>
+    </g>
+
+    <!-- Trama de puntos: constancia del dato -->
+    <g fill="#1F3A33" opacity=".16">
+      <circle cx="1104" cy="330" r="2.5"/><circle cx="1128" cy="356" r="2.5"/>
+      <circle cx="1104" cy="382" r="2.5"/><circle cx="1128" cy="408" r="2.5"/>
+      <circle cx="784" cy="196" r="2.5"/><circle cx="760" cy="222" r="2.5"/>
+      <circle cx="784" cy="248" r="2.5"/>
     </g>
   </svg>
   <div class="wrap">
@@ -259,13 +301,33 @@
     <h2>Quiénes elaboran esta publicación</h2>
     <div class="ficha reveal">
       <div><div class="k">Curso</div><div class="v">Gestión del Aprendizaje y Cultura Digital</div></div>
-      <div><div class="k">Docente</div><div class="v">Nombre del docente</div></div>
-      <div><div class="k">NRC</div><div class="v">NRC</div></div>
+      <div><div class="k">Docente</div><div class="v">Natali Amparo Trujillo Roldán</div></div>
+      <div><div class="k">NRC</div><div class="v">39020</div></div>
       <div><div class="k">Año académico</div><div class="v">2026 · Bloque B</div></div>
+      <div class="retrato" aria-hidden="true">
+        <svg viewBox="0 0 200 150" role="presentation">
+          <rect width="200" height="150" fill="#F7F5F0"/>
+          <circle cx="163" cy="34" r="26" fill="#C5192D" opacity=".10"/>
+          <g fill="none" stroke="#1F3A33" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity=".85">
+            <path d="M100 66 L58 78 L58 116 L100 104 L142 116 L142 78 Z"/>
+            <path d="M100 66 L100 104"/>
+            <path d="M58 78 L58 116"/>
+            <path d="M142 78 L142 116"/>
+          </g>
+          <g fill="none" stroke="#C5192D" stroke-width="2.2" stroke-linecap="round" opacity=".75">
+            <path d="M70 90 h20"/><path d="M70 99 h20"/><path d="M112 90 h18"/><path d="M112 99 h12"/>
+          </g>
+          <g stroke="#1F3A33" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85">
+            <path d="M100 44 L74 54 L100 64 L126 54 Z"/>
+            <path d="M126 54 v10"/>
+          </g>
+          <circle cx="126" cy="68" r="2.6" fill="#C5192D"/>
+        </svg>
+      </div>
       <div class="integrantes">
         <div class="k">Integrantes</div>
         <ol>
-          <li><span>01</span> Nombre y carrera</li>
+          <li><span>01</span> Keny Andre Evangelista Beldy</li>
           <li><span>02</span> Nombre y carrera</li>
           <li><span>03</span> Nombre y carrera</li>
           <li><span>04</span> Nombre y carrera</li>
@@ -612,7 +674,8 @@
         <div class="rotulo">Contenido académico digital</div>
         <h3>Infografía: las tres brechas</h3>
         <p>Recorre la brecha de acceso, la de aprendizaje y la digital, con sus cifras y su fuente en cada bloque.</p>
-        <a class="enlace" href="#problema">Ver la infografía</a>
+        <a class="enlace" href="assets/infografia-ods4.pdf" target="_blank" rel="noopener">Abrir la infografía (PDF)</a>
+        <a class="enlace secundario" href="#problema">Ver el resumen en esta página</a>
       </article>
       <article class="recurso">
         <div class="rotulo">Recurso educativo multimedia</div>
