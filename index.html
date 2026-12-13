@@ -169,6 +169,27 @@
   .recurso .enlace.secundario{display:inline-block;margin-top:10px;margin-left:14px;border-bottom:none;font-weight:600;color:var(--gris);text-decoration:underline}
 
   .refs{margin-top:26px;padding:0;list-style:none}
+  /* tabla de la sección de IA */
+  .tabla-scroll{overflow-x:auto;margin-top:24px;border:1px solid var(--linea);border-radius:var(--radio);background:var(--carta)}
+  .tabla-ia{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
+  .tabla-ia th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);
+    background:#FBFAF7;padding:14px 16px;border-bottom:1px solid var(--linea);font-weight:700;vertical-align:bottom}
+  .tabla-ia td{padding:16px;border-bottom:1px solid var(--linea);vertical-align:top;color:#3B3733}
+  .tabla-ia tr:last-child td{border-bottom:none}
+  .tabla-ia td:first-child{font-weight:700;color:var(--tinta)}
+  .prompt{background:#FBFAF7;border-left:3px solid var(--verde);border-radius:0 10px 10px 0;padding:16px 18px;margin:14px 0 0}
+  .prompt .rotulo{margin-bottom:4px}
+  .prompt p{margin:0;font-size:14px;color:#3B3733}
+  .capturas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+  .capturas figure{margin:0;background:var(--carta);border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden}
+  .capturas img{display:block;width:100%;height:auto;border-bottom:1px solid var(--linea)}
+  .capturas figcaption{padding:12px 14px;font-size:12.5px;color:var(--gris)}
+  .guion{margin:0;padding-left:0;list-style:none;counter-reset:guion}
+  .guion li{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--linea);font-size:14.5px}
+  .guion li:first-child{border-top:none}
+  .guion b{font-variant-numeric:tabular-nums;color:var(--acento)}
+  .guion span{color:#3B3733}
+  .guion em{grid-column:2;font-style:normal;font-size:12.5px;color:var(--gris);font-weight:600}
   .refs li{border-top:1px solid var(--linea);padding:16px 0;font-size:14.5px}
   .refs li:first-child{border-top:none}
   .refs a{color:var(--verde);word-break:break-word}
@@ -219,6 +240,7 @@
       <a href="#soluciones">Soluciones</a>
       <a href="#beneficios">Beneficios</a>
       <a href="#recursos">Recursos</a>
+      <a href="#ia">IA</a>
       <a href="#referencias">Referencias</a>
     </nav>
   </div>
@@ -578,7 +600,7 @@
         <span><i style="background:var(--acento)"></i>Por debajo del nivel 2</span>
         <span><i style="background:var(--verde)"></i>Nivel 2 o superior</span>
       </div>
-      <p class="fuente-grafico">Fuente: MINEDU, Oficina de Medición de la Calidad de los Aprendizajes, PISA 2022.</p>
+      <p class="fuente-grafico">Fuente: MINEDU, Oficina de Medición de la Calidad de los Aprendizajes, PISA 2022. Elaboración propia con datos de esa fuente. Licencia CC BY-NC-SA 4.0.</p>
     </div>
 
     <div class="grafico reveal">
@@ -599,7 +621,7 @@
         <span><i style="background:var(--verde);opacity:.62"></i>2018</span>
         <span><i style="background:var(--verde)"></i>2022</span>
       </div>
-      <p class="fuente-grafico">Fuente: MINEDU, UMC, PISA 2022. Lectura subió 7 puntos y Ciencia 4, ninguna de las dos de forma estadísticamente significativa; Matemática bajó 9 puntos y esa caída sí es significativa.</p>
+      <p class="fuente-grafico">Fuente: MINEDU, UMC, PISA 2022. Lectura subió 7 puntos y Ciencia 4, ninguna de las dos de forma estadísticamente significativa; Matemática bajó 9 puntos y esa caída sí es significativa. Elaboración propia con datos de esa fuente. Licencia CC BY-NC-SA 4.0.</p>
     </div>
 
     <div class="grafico reveal">
@@ -619,7 +641,7 @@
         <span><i style="background:var(--verde)"></i>Con internet<b>58,4 %</b></span>
         <span><i style="background:var(--acento)"></i>Sin internet<b>41,6 %</b></span>
       </div>
-      <p class="fuente-grafico">Fuente: INEI, 2024.</p>
+      <p class="fuente-grafico">Fuente: INEI, 2024. Elaboración propia con datos de esa fuente. Licencia CC BY-NC-SA 4.0.</p>
     </div>
   </div>
 </section>
@@ -799,12 +821,136 @@
         <a class="enlace" href="https://www.un.org/sustainabledevelopment/es/education/" target="_blank" rel="noopener">Ir a la fuente</a>
       </article>
     </div>
+
+    <div class="carta reveal" style="margin-top:16px;display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+      <img src="assets/qr-sitio.png" alt="Código QR que abre el sitio del proyecto" width="150" height="150"
+           style="border:1px solid var(--linea);border-radius:12px;background:#fff;padding:8px;flex:none">
+      <div style="min-width:240px;flex:1">
+        <div class="rotulo">Difusión</div>
+        <h3 style="font-size:18px;margin:6px 0">Escanea para abrir el sitio</h3>
+        <p style="font-size:14.5px;margin:0;color:#3B3733">
+          El QR lleva a la versión publicada de esta publicación. Sirve para compartirla en el aula,
+          en el foro y en la exposición sin dictar la dirección.
+        </p>
+      </div>
+    </div>
+
+    <div class="carta reveal" style="margin-top:16px">
+      <div class="rotulo">Difusión en el aula</div>
+      <h3 style="font-size:17px;margin:6px 0 8px">Publicación en el foro</h3>
+      <!-- PENDIENTE: cuando el equipo publique el enlace en el foro del aula, reemplazar este bloque
+           por la captura real guardada en assets/difusion/foro.png -->
+      <p style="font-size:14px;color:var(--gris);margin:0">
+        Captura pendiente de la publicación en el foro del aula. Se incorpora cuando el equipo suba
+        el enlace.
+      </p>
+    </div>
+
+    <div class="carta reveal" style="margin-top:16px">
+      <div class="rotulo">Recurso educativo multimedia</div>
+      <h3 style="font-size:18px;margin:6px 0 4px">Guion del video expositorio · 4 minutos</h3>
+      <p style="font-size:14px;color:var(--gris);margin:0 0 14px">
+        Un tramo por integrante, en este orden. El enlace del video queda pendiente hasta la grabación.
+      </p>
+      <ol class="guion">
+        <li><b>0:00 – 0:45</b> <span>Problema y ODS 4: qué pide la meta 4.1 y por qué no basta con matricular.</span> <em>Keny</em></li>
+        <li><b>0:45 – 1:30</b> <span>Las tres brechas con sus cifras: 250 millones, 7 de cada 10 y 2 de cada 3.</span> <em>Liliana</em></li>
+        <li><b>1:30 – 2:15</b> <span>El juego en pantalla: un caso resuelto y la retroalimentación del método.</span> <em>Edith</em></li>
+        <li><b>2:15 – 3:00</b> <span>Uso de IA: qué hizo cada herramienta, qué se corrigió y qué se descartó.</span> <em>Cindy</em></li>
+        <li><b>3:00 – 3:30</b> <span>Sitio, QR y difusión: cómo se llega a la publicación y dónde se compartió.</span> <em>Edison</em></li>
+        <li><b>3:30 – 4:00</b> <span>Cierre conjunto: una conclusión por integrante, sin repetir.</span> <em>Equipo</em></li>
+      </ol>
+      <p style="font-size:13px;color:var(--gris);margin:12px 0 0">
+        Enlace del video: pendiente.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="ia">
+  <div class="wrap">
+    <div class="cabeza"><span class="numsec">Sección 10</span></div>
+    <h2>Uso de inteligencia artificial</h2>
+    <p class="prosa">
+      Se usaron dos herramientas de IA en el proyecto. En las dos, la regla fue la misma: la
+      herramienta produce, la persona verifica. Ninguna cifra se publicó sin volver a la fuente
+      original, y ninguna decisión de qué publicar se delegó en el modelo.
+    </p>
+    <div class="tabla-scroll">
+      <table class="tabla-ia">
+        <caption class="salto">Herramientas de inteligencia artificial usadas en el proyecto</caption>
+        <thead>
+          <tr>
+            <th scope="col">Herramienta</th>
+            <th scope="col">Para qué se usó</th>
+            <th scope="col">Resultado</th>
+            <th scope="col">Qué se descartó o corrigió</th>
+            <th scope="col">Limitación o riesgo identificado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Asistente de IA conversacional<br><small>modelo de lenguaje, vía Hermes</small></td>
+            <td>Estructurar las secciones, verificar el alcance de cada cifra y redactar el contenido del sitio.</td>
+            <td>El texto de las secciones, las referencias en APA 7 y tres correcciones de precisión
+                sobre las cifras que ya estaban en la infografía.</td>
+            <td>Se descartó una versión en formato de cuestionario que no respondía a la consigna.
+                Se corrigió «países vulnerables» por «países de ingreso bajo y medio» y se fijó el año
+                de la cifra de UNESCO, que circulaba sin fecha.</td>
+            <td>No avisa cuándo un dato quedó desactualizado: UNESCO publicó 251 millones para 2023 y
+                272 en su actualización de 2025, y el modelo repitió la cifra anterior sin señalarlo.
+                También intentó publicar el sitio antes de la revisión humana, y esa publicación se
+                revirtió.</td>
+          </tr>
+          <tr>
+            <td>Agente de IA de código<br><small>@coding, vía Hermes</small></td>
+            <td>Construir los tres gráficos vectoriales con ejes, guías, etiquetas y tooltip.</td>
+            <td>Tres gráficos publicados, con los valores leídos del DOM y probados en pantalla de
+                390 px.</td>
+            <td>Se corrigió la animación de entrada, que podía dejar el contenido invisible si el
+                navegador no disparaba el observador. Se verificó el formato decimal de los tooltips.</td>
+            <td>No comprende el significado del dato: dibuja lo que se le pide. Los valores se
+                comprobaron uno por uno contra la tabla y contra el informe del MINEDU.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:17px;margin:30px 0 0">Prompts textuales</h3>
+    <div class="prompt">
+      <div class="rotulo">Prompt 1 · asistente conversacional</div>
+      <p>«Necesito información para la página del ODS 4, con nuestro tema: educación en el mundo y el
+      desafío de cerrar la brecha global. Usa solo cifras verificables, con institución y año, y dime
+      el alcance exacto de cada una. No inventes datos ni enlaces.»</p>
+    </div>
+    <div class="prompt">
+      <div class="rotulo">Prompt 2 · agente de código</div>
+      <p>«Reemplaza los gráficos de divs por tres gráficos vectoriales con ejes, guías, leyenda y
+      tooltip, sin librerías externas. No cambies los textos ni las secciones, no inventes series y
+      verifica que los números que dibuja coincidan con la tabla.»</p>
+    </div>
+
+    <h3 style="font-size:17px;margin:30px 0 0">Evidencias</h3>
+    <div class="capturas">
+      <figure>
+        <img src="assets/ia/01-graficos.png" alt="Gráfico de barras de PISA 2022 con el tooltip abierto sobre Matemática">
+        <figcaption>Verificación del gráfico 1: el tooltip devuelve 66,2 % y 33,8 %, los mismos valores de la tabla del MINEDU.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/ia/02-juego-portada.png" alt="Pantalla de portada del juego con las instrucciones">
+        <figcaption>Portada del recurso interactivo, donde se explica cómo se juega antes del primer caso.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/ia/03-juego-cierre.png" alt="Pantalla final del juego con el puntaje y las tres cifras">
+        <figcaption>Cierre del recorrido: puntaje y las tres cifras con su fuente, para poder citarlas en la exposición.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
 <section id="conclusiones">
   <div class="wrap">
-    <div class="cabeza"><span class="numsec">Sección 10</span></div>
+    <div class="cabeza"><span class="numsec">Sección 11</span></div>
     <h2>Conclusiones</h2>
     <p class="prosa">
       El ODS 4 no se mide por cuántos niños se matriculan, sino por cuántos aprenden. El mundo tiene
@@ -823,7 +969,7 @@
 
 <section id="referencias" style="border-bottom:none">
   <div class="wrap">
-    <div class="cabeza"><span class="numsec">Sección 11</span></div>
+    <div class="cabeza"><span class="numsec">Sección 12</span></div>
     <h2>Referencias bibliográficas</h2>
     <ul class="refs">
       <li>Banco Mundial. (2022). <em>El estado de la pobreza de aprendizajes: actualización de 2022</em>.
@@ -847,7 +993,8 @@
   <div class="wrap">
     <div><b>Educación en el mundo: el desafío de cerrar la brecha global</b><br>
       Proyecto universitario · ODS 4 Educación de calidad · 2026</div>
-    <div>Gestión del Aprendizaje y Cultura Digital</div>
+    <div>Gestión del Aprendizaje y Cultura Digital<br>
+      Contenido y gráficos de elaboración propia · Licencia CC BY-NC-SA 4.0</div>
   </div>
 </footer>
 
